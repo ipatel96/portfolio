@@ -170,55 +170,6 @@ function MetaTitleDemo() {
 }
 
 /* ================================================================== */
-/*  DEMO — Auto Product Name Generator (Converse/Hurley)               */
-/* ================================================================== */
-
-const NG = {
-  gender: ["Mens", "Womens", "Boys", "Girls"],
-  franchise: ["One And Only", "Icon", "Phantom", "Coastal", "Dri-Fit"],
-  type: ["Boardshort", "Tee", "Hoodie", "Cap", "Walkshort", "Tank"],
-  colour: ["Black", "White", "Armory Navy", "Sail", "Obsidian", "Chile Red"],
-};
-
-function NameGenDemo() {
-  const [sel, setSel] = useState({ gender: "Mens", franchise: "One And Only", type: "Boardshort", colour: "Black" });
-  const [bulk, setBulk] = useState(null);
-  const name = `Hurley ${sel.gender} ${sel.franchise} ${sel.type} - ${sel.colour}`;
-
-  const runBulk = () => {
-    const t0 = performance.now();
-    const pick = (a) => a[Math.floor(Math.random() * a.length)];
-    const rows = Array.from({ length: 20 }, () => `Hurley ${pick(NG.gender)} ${pick(NG.franchise)} ${pick(NG.type)} - ${pick(NG.colour)}`);
-    setBulk({ rows, ms: Math.max(performance.now() - t0, 0.1) });
-  };
-
-  return (
-    <div className="demoBox">
-      <div className="demoTitle">Live working model — logic-based name assembly</div>
-      <div className="ngGrid">
-        {Object.entries(NG).map(([key, opts]) => (
-          <label key={key} className="ngField">
-            <span className="ngLabel">{key}</span>
-            <select className="ngSelect" value={sel[key]} onChange={(e) => setSel((s) => ({ ...s, [key]: e.target.value }))}>
-              {opts.map((o) => <option key={o}>{o}</option>)}
-            </select>
-          </label>
-        ))}
-      </div>
-      <div className="ngPattern mono">pattern: [Brand] [Gender] [Franchise] [Product Type] - [Colour]</div>
-      <div className="ngOutput mono">{name}</div>
-      <button className="demoBtn" onClick={runBulk}>Bulk run: generate 20 names</button>
-      {bulk && (
-        <div className="bulkOut">
-          <div className="bulkStat">20 names in <b>{bulk.ms.toFixed(1)} ms</b> — the manual process took ~1.5 hours per 100 products</div>
-          <div className="bulkList mono">{bulk.rows.map((r, i) => <div key={i}>{r}</div>)}</div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/* ================================================================== */
 /*  DEMO — PDP Copy → HTML Converter (Converse/Hurley)                 */
 /* ================================================================== */
 
@@ -380,7 +331,7 @@ const IA_PROJECTS = [
 ];
 
 const CH_PROJECTS = [
-{
+  {
     id: "ch-enrichment",
     title: "Converse & Hurley Enrichment Automation",
     tag: "Automation",
@@ -397,7 +348,7 @@ const CH_PROJECTS = [
     },
     outcome: ["70%+ time saved on both brands", "Drastically reduced manual errors", "Consistently structured HTML output", "Scales across 350+ seasonal products"],
   },
-{
+  {
     id: "ch-namegen",
     title: "Auto Product Name Generation",
     tag: "Automation",
@@ -488,7 +439,7 @@ const CH_PROJECTS = [
     neu: "Coordinated with the merchandising team to supply full seasonal style lists, cross-checked against BI exports at the start of each season. Gaps are fixed before enrichment begins, with internal checks added along the way.",
     outcome: ["100% coverage of seasonal styles", "No missed-style issues reported since implementation"],
   },
-{
+  {
     id: "ch-merch",
     title: "Merchandising Pre-processing Automation",
     tag: "Automation",
@@ -525,7 +476,8 @@ const SECTIONS = [
     id: "ch",
     company: "Converse & Hurley",
     role: "E-commerce Coordinator · Previous role",
-    blurb: "Global footwear and apparel brands (Converse, Hurley) with fast seasonal cycles and high-profile limited-edition drops. I ran end-to-end product data, on-site merchandising, content and seasonal campaigns, plus UAT and developer coordination via JIRA — then rebuilt eleven of the most repetitive processes (enrichment, content, merchandising, reporting) into automated workflows the team still runs today.",    projects: CH_PROJECTS,
+    blurb: "Global footwear and apparel brands (Converse, Hurley) with fast seasonal cycles and high-profile limited-edition drops. I ran end-to-end product data, on-site merchandising, content and seasonal campaigns, plus UAT and developer coordination via JIRA — then rebuilt eleven of the most repetitive processes (enrichment, content, merchandising, reporting) into automated workflows the team still runs today.",
+    projects: CH_PROJECTS,
   },
 ];
 
@@ -556,14 +508,14 @@ function Portfolio() {
           Twenty self-initiated projects across two e-commerce businesses — a 10,000+ SKU
           healthcare retailer and a global apparel brand. Nobody assigned these: each one
           was spotted, scoped, delivered and documented for the team, with the before, the
-          after and the numbers. Three include live working models you can try.
+          after and the numbers. Two include live working models you can try.
         </p>
         <div className="chips">
           <span className="chip"><strong>20</strong> self-initiated projects</span>
           <span className="chip"><strong>10,453</strong> SKUs optimised in one run</span>
           <span className="chip"><strong>8 wks → 4 wks</strong> vs quoted delivery</span>
           <span className="chip"><strong>70%+</strong> enrichment time saved</span>
-          <span className="chip"><strong>3</strong> live demos</span>
+          <span className="chip"><strong>2</strong> live demos</span>
         </div>
       </header>
 
@@ -641,21 +593,31 @@ function Portfolio() {
                   </tbody>
                 </table>
               </div>
-            )}            <div className="modalSection">
+            )}
+            <div className="modalSection">
               <h3>Outcome</h3>
               <ul className="outcomeList">{open.outcome.map((o, i) => <li key={i}>{o}</li>)}</ul>
             </div>
 
             {open.demo === "metatitle" && <MetaTitleDemo />}
-            {open.demo === "namegen" && <NameGenDemo />}
             {open.demo === "copyhtml" && <CopyHtmlDemo />}
           </div>
         </div>
       )}
 
       <footer className="foot">
-        Live demos re-implement production logic with public or sample data. Commercial
-        figures, internal system details and colleague names are withheld throughout.
+        <div className="contact">
+          <span className="contactLabel">Get in touch</span>
+          <div className="contactLinks">
+            <a href="mailto:ishanpatel.96@gmail.com">ishanpatel.96@gmail.com</a>
+            <span className="contactSep">·</span>
+            <a href="https://www.linkedin.com/in/ishan-patel" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+        <div className="footNote">
+          Live demos re-implement production logic with public or sample data. Commercial
+          figures, internal system details and colleague names are withheld throughout.
+        </div>
       </footer>
     </div>
   );
@@ -860,19 +822,6 @@ const css = `
 .serpTitle { font-size: 18px; color: var(--serp-blue); line-height: 1.3; margin-bottom: 4px; font-family: Arial, sans-serif; }
 .serpDesc { font-size: 13px; color: #545F5A; line-height: 1.5; font-family: Arial, sans-serif; }
 
-/* name generator demo */
-.ngGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
-.ngField { display: flex; flex-direction: column; gap: 4px; }
-.ngLabel { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-.ngSelect { font-family: 'Instrument Sans', sans-serif; font-size: 14px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); }
-.ngSelect:focus { border-color: var(--accent); outline: none; }
-.ngPattern { font-size: 11.5px; color: var(--muted); margin: 12px 0 6px; }
-.ngOutput { font-size: 15px; font-weight: 600; background: var(--metric-bg); border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; }
-.bulkOut { margin-top: 12px; }
-.bulkStat { font-size: 13.5px; margin-bottom: 8px; }
-.bulkStat b { color: var(--live); }
-.bulkList { font-size: 12px; line-height: 1.8; max-height: 150px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fff; }
-
 /* copy converter demo */
 .copyInput { width: 100%; font-size: 12.5px; line-height: 1.6; padding: 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); resize: vertical; }
 .copyInput:focus { border-color: var(--accent); outline: none; }
@@ -885,7 +834,15 @@ const css = `
 .convPreview ul { padding-left: 18px; }
 .convPreview li { margin-bottom: 4px; color: var(--muted); }
 
-.foot { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+/* footer */
+.foot { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.contact { margin-bottom: 16px; }
+.contactLabel { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; margin-bottom: 8px; }
+.contactLinks { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.contactLinks a { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.contactLinks a:hover { text-decoration: underline; }
+.contactSep { color: var(--line); }
+.footNote { font-size: 12.5px; color: var(--muted); line-height: 1.5; max-width: 640px; }
 
 @media (max-width: 560px) {
   .page { padding: 32px 14px 48px; }

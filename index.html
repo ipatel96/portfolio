@@ -380,14 +380,21 @@ const IA_PROJECTS = [
 ];
 
 const CH_PROJECTS = [
-  {
+{
     id: "ch-enrichment",
     title: "Converse & Hurley Enrichment Automation",
     tag: "Automation",
     metric: "70%+ time saved",
     summary: "Automated seasonal product enrichment across 350+ products per season.",
-    old: "Enrichment was fully manual — ~200 Converse products took 15–16 hours of repetitive formatting and data prep, with a high risk of human error. Hurley was similar: 9–10 hours per 100 products of copy-pasting and hand-written HTML descriptions.",
-    neu: "Built an automated enrichment flow that handles HTML formatting and data preparation. The same 200 Converse products now take 3.5–4.5 hours; 100 Hurley products take 2.5–3.5 hours. The hardest part was integrating automation into an existing manual framework without breaking it.",
+    old: "Enrichment was fully manual — hours of repetitive HTML formatting, copy-pasting and data prep every season, with a high risk of human error creeping into product pages.",
+    neu: "I built an automated enrichment flow that handles the HTML formatting and data preparation end to end. The trickiest part was slotting automation into an existing manual process without breaking what already worked. The time saving speaks for itself:",
+    table: {
+      cols: ["Brand", "Batch size", "Before", "After", "Time saved"],
+      rows: [
+        ["Converse", "200 products", "15–16 hrs", "3.5–4.5 hrs", "~72%"],
+        ["Hurley", "100 products", "9–10 hrs", "2.5–3.5 hrs", "~68%"],
+      ],
+    },
     outcome: ["70%+ time saved on both brands", "Drastically reduced manual errors", "Consistently structured HTML output", "Scales across 350+ seasonal products"],
   },
   {
@@ -517,10 +524,9 @@ const SECTIONS = [
   },
   {
     id: "ch",
-    company: "Converse & Hurley (Haddad Brands)",
+    company: "Converse & Hurley",
     role: "E-commerce Coordinator · Previous role",
-    blurb: "Global footwear and apparel brands with fast seasonal cycles. Eleven recurring manual processes — enrichment, content, merchandising, reporting — rebuilt as automated workflows the team still runs today.",
-    projects: CH_PROJECTS,
+    blurb: "Global footwear and apparel brands (Converse, Hurley) with fast seasonal cycles and high-profile limited-edition drops. I ran end-to-end product data, on-site merchandising, content and seasonal campaigns, plus UAT and developer coordination via JIRA — then rebuilt eleven of the most repetitive processes (enrichment, content, merchandising, reporting) into automated workflows the team still runs today.",    projects: CH_PROJECTS,
   },
 ];
 
@@ -623,7 +629,20 @@ function Portfolio() {
 
             <div className="modalSection"><h3>Old process</h3><p>{open.old}</p></div>
             <div className="modalSection"><h3>New process</h3><p>{open.neu}</p></div>
-            <div className="modalSection">
+            {open.table && (
+              <div className="modalSection">
+                <table className="pTable">
+                  <thead>
+                    <tr>{open.table.cols.map((c, i) => <th key={i} className={i === 0 ? "" : "num"}>{c}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {open.table.rows.map((r, i) => (
+                      <tr key={i}>{r.map((cell, j) => <td key={j} className={j === 0 ? "" : "num"}>{cell}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}            <div className="modalSection">
               <h3>Outcome</h3>
               <ul className="outcomeList">{open.outcome.map((o, i) => <li key={i}>{o}</li>)}</ul>
             </div>
@@ -789,6 +808,13 @@ const css = `
 .modalSection p { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
 .outcomeList { padding-left: 18px; }
 .outcomeList li { font-size: 14.5px; line-height: 1.7; color: var(--muted); }
+.pTable { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 13.5px; }
+.pTable th, .pTable td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.pTable th { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+.pTable td { color: var(--ink); }
+.pTable td.num, .pTable th.num { font-family: 'JetBrains Mono', monospace; text-align: right; }
+.pTable tbody tr:last-child td { border-bottom: none; }
+.pTable td:last-child { color: var(--good); font-weight: 600; }
 
 /* demo shared */
 .demoBox { border: 1.5px solid var(--accent); border-radius: 12px; padding: 18px; margin-top: 8px; background: #FBFCFE; }

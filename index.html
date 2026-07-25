@@ -397,16 +397,15 @@ const CH_PROJECTS = [
     },
     outcome: ["70%+ time saved on both brands", "Drastically reduced manual errors", "Consistently structured HTML output", "Scales across 350+ seasonal products"],
   },
-  {
+{
     id: "ch-namegen",
     title: "Auto Product Name Generation",
     tag: "Automation",
     metric: "1.5 hrs → under 1 min",
-    summary: "Logic-based naming patterns generate accurate product names instantly.",
-    old: "Product names were written by hand from each description and entered into the PIM. Naming 100 products took around 1.5 hours of repetitive pattern-matching.",
-    neu: "Designed logic-based naming patterns and built a script that assembles accurate names from product attributes instantly. An extended version targeting 350–400 products per season is in refinement.",
-    outcome: ["100% accurate naming in under 1 minute", "Eliminates manual naming entirely", "Frees the team for review and QA only"],
-    demo: "namegen",
+    summary: "A script that builds accurate, correctly-formatted product names from raw product data — handling the brand rules and exceptions a spreadsheet formula couldn't.",
+    old: "Product names were written by hand, one at a time, by reading each product's description and typing the name into the PIM. Naming 100 products took around 1.5 hours of repetitive, error-prone work. A simple spreadsheet formula couldn't replace it, because naming wasn't one fixed pattern — it depended on the brand, the product type, and a web of if-this-then-that exceptions that had to be applied case by case.",
+    neu: "I built a script that encodes all of that naming logic in one place: the brand-specific rules, the conditional exceptions, and the required naming template, so it can read raw product attributes and assemble the correctly-formatted name for each one automatically. Because the rules live in the script rather than in someone's head, every name comes out consistent and to standard — no matter who runs it. An extended version covering a full 350–400 product season is in refinement.",
+    outcome: ["Naming 100 products dropped from ~1.5 hours to under a minute", "Brand rules and naming exceptions applied consistently every time", "Removes a repetitive, error-prone manual task entirely", "Frees the team to review and QA rather than type names by hand"],
   },
   {
     id: "ch-copyhtml",
@@ -489,15 +488,15 @@ const CH_PROJECTS = [
     neu: "Coordinated with the merchandising team to supply full seasonal style lists, cross-checked against BI exports at the start of each season. Gaps are fixed before enrichment begins, with internal checks added along the way.",
     outcome: ["100% coverage of seasonal styles", "No missed-style issues reported since implementation"],
   },
-  {
+{
     id: "ch-merch",
-    title: "Merch Pre-processing Automation",
+    title: "Merchandising Pre-processing Automation",
     tag: "Automation",
-    metric: "In progress",
-    summary: "Script-driven category sorting to automate first-pass merchandising.",
-    old: "Merchandising by category (footwear, apparel, accessories) with high-stock styles sorted to the top — all done manually, every time.",
-    neu: "Building a script that prioritises footwear → apparel → accessories, sorts high stock to the top, preserves visual layout rules and groups similar styles for a cleaner browsing experience.",
-    outcome: ["Automates the time-consuming first pass of merchandising", "Team focuses only on review and refinement"],
+    metric: "65% less manual work",
+    summary: "A script that does the entire first pass of category merchandising automatically — sorting by revenue, stock, gender, type and collection the same way a merchandiser would, in seconds instead of hours.",
+    old: "Every category page had to be merchandised by hand, every time products changed. That meant manually arranging each category into the right order — the correct product-type and collection sequence, best-performing and best-stocked lines pulled to the top, similar styles grouped together, and the visual layout rules kept intact. Across a full catalogue of categories this was slow, repetitive, and easy to get subtly wrong.",
+    neu: "I built a script that automates that entire first pass, applying the same logic a merchandiser would — but weighing more factors at once than is practical by hand. The core idea is to prioritise by revenue and stock together, not either alone. Take two products in a category: Product A is a top earner but down to its last few units, while Product B earns a little less but is fully stocked. Sorting by revenue alone would push A to the top — sending customers to something about to sell out. Sorting by stock alone would bury genuinely strong sellers. By weighing both, the script surfaces the lines that are both worth selling and available to sell, so the prime top-of-page spots convert the traffic they get. It then orders within that by gender, product type and collection, groups similar styles for cleaner browsing, and preserves the visual layout rules — leaving the team a fully pre-sorted layout to review and fine-tune rather than build from scratch.",
+    outcome: ["Cut the manual merchandising workload by 65%", "Prioritises by revenue and stock together — surfacing lines that both sell and are in stock", "Consistent sorting by gender, type and collection applied the same way across every category", "Team shifts from arranging products by hand to reviewing and refining a ready-made layout"],
   },
 ];
 

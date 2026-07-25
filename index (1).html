@@ -306,75 +306,76 @@ const IA_PROJECTS = [
     neu: "Finalised the product list with the product team, used AI tools to classify all 5,800 SKUs into the correct categories at ~80% accuracy, manually verified every assignment, then coordinated the bulk attribute update with the tech team.",
     outcome: ["Delivered in 4 weeks — half the quoted time (2 weeks of that was external-agency dependency for the bulk update)", "All 5,800 products now navigable under correct categories", "Weeks of pure manual classification eliminated"],
   },
-  {
+ {
     id: "ia-category-reorder",
     title: "Revenue-Led Category Re-ordering",
     tag: "Data & reporting",
-    metric: "Projected 18–35% lift",
-    summary: "Data-backed proposal to reorder navigation by revenue — zero cost, no dev resource required.",
-    old: "Navigation order didn't reflect commercial reality: the second- and third-largest categories by revenue sat at positions 6 and 7, where industry click-through research shows rates drop 85–90% versus position 1. A vague \"Other\" category hid a seven-figure product range behind a label that meant nothing to customers or Google. Subcategories were in effectively random order.",
-    neu: "Built a full proposal from category-level revenue analysis: reorder L1 categories highest-revenue-first, rename \"Other\" to \"Personal Care & Hygiene\" for clarity and SEO, sort L2 and L3 subcategories by revenue within each parent, plus a homepage \"Shop by Category\" redesign and a category-page SEO action plan — each action scored by effort, impact and owner, with 30/90-day CTR and revenue tracking defined.",
-    outcome: ["All changes zero-cost with no developer resource required", "Projected 18–35% conversion lift on affected categories", "Seven-figure product range surfaced from behind the \"Other\" label", "Presented with a supporting revenue dashboard by category level"],
+    metric: "Projected 18–35% lift · zero cost",
+    summary: "Turned category-level revenue data into a prioritised navigation and SEO plan — no budget, no developer time.",
+    old: "Site navigation had grown by habit rather than by data, and nobody had checked it against what actually sold. When I mapped menu position against category revenue, the gap was stark: the second- and third-highest-earning categories sat at positions 6 and 7, where click-through research shows traffic drops 85–90% versus the top slot. A catch-all \"Other\" category buried a high-performing range behind a label that meant nothing to customers or search engines, and subcategories sat in no meaningful order at all.",
+    neu: "I built the case from the numbers up — pulling category-level revenue, cross-referencing it against menu position and CTR benchmarks, then turning it into a single prioritised proposal: reorder top-level categories highest-revenue-first, rename \"Other\" to \"Personal Care & Hygiene\" for customer clarity and SEO, and sort every sub-level by revenue within its parent. I extended it into a homepage \"Shop by Category\" redesign and a category-page SEO plan, scored each action by effort, impact and owner, and defined the 30- and 90-day CTR and revenue metrics to prove it worked.",
+    outcome: ["Every recommendation deliverable through admin config — zero cost, zero developer time", "Projected 18–35% conversion lift on the affected categories", "Surfaced a high-performing range that customers couldn't find by browsing", "Backed by a category-level revenue dashboard, so the proposal led with evidence, not opinion"],
   },
-  {
+{
     id: "ia-price",
-    title: "Competitor Price Intelligence",
+    title: "Competitor Price Intelligence Tool",
     tag: "Data & reporting",
     metric: "3 cheapest AU prices, automated",
-    summary: "Automated market price crawling so pricing decisions come from live data, not manual checking.",
-    old: "Checking competitor prices meant manually searching each product across Australian retail sites — slow enough that it simply didn't happen at scale.",
-    neu: "Built an automated pipeline (after Google scraping and the Custom Search API both hit hard blocks, landed on a search API that worked): searches each product by manufacturer code and brand, extracts prices from result snippets, filters to Australian domains, excludes IA's own store, and outputs the three cheapest market prices with clickable source URLs in a formatted Excel report. Applied to a 39-SKU continence category analysis with colour-coded pricing-risk tiers.",
-    outcome: ["Market-wide price visibility without manual checking", "Colour-coded risk tiers make pricing gaps instantly readable", "Known limitation documented honestly: some major chains block automated access and stay on a manual list"],
+    summary: "A self-built pricing tool that pulls live competitor prices from across the Australian market — after off-the-shelf options were ruled out by IT policy and cost.",
+    old: "To price competitively, we needed to know what other Australian retailers were charging for the same products. But the usual routes were closed: browser price-comparison extensions are blocked under IT policy, and every third-party competitor-pricing tool came with an ongoing subscription cost. That left manual checking — searching each product one by one across retail sites — which was far too slow to do across the catalogue, so at scale it simply wasn't happening.",
+    neu: "Rather than pay for a tool we couldn't install anyway, we set out to build our own. The first attempts hit hard walls: scraping Google directly was blocked outright, and Google's official Custom Search API ran into its own limits. We eventually landed on Serper — a search API that reliably returned live results. From there the tool took shape: for each product it searches by manufacturer code and brand, reads the prices straight out of the search result snippets, keeps only Australian retail domains, filters out our own store, and writes the three cheapest competitor prices — each with a clickable link to its source — into a clean, formatted Excel report. We ran it across a few continence range as the first analysis, colour-coding each product by how exposed our price was.",
+    outcome: ["Market-wide price visibility with no subscription cost and nothing to install", "Colour-coded risk tiers make it obvious at a glance where our pricing is off", "Live source links mean every price can be verified in one click", "Honest limitation, documented: a few major chains block automated access and stay on a manual checklist"],
   },
-  {
+{
     id: "ia-imagescrape",
     title: "Product Image Recovery — 250+ SKUs",
     tag: "Automation",
     metric: "250+ listings recovered",
-    summary: "Automated image sourcing for products disapproved by Google for missing imagery.",
-    old: "250+ SKUs were disapproved in Google's systems because they had no product images. Sourcing images manually — finding, checking, downloading, renaming per SKU — would have taken weeks.",
-    neu: "Built an image-sourcing pipeline: prioritised search queries from most to least specific (brand + manufacturer code → brand + name → name → SKU), a 4-pass fallback system so every product gets an image, and source-priority tiers favouring official manufacturer sites, then Australian medical suppliers, then pharmacies. One consistent source per product, files named {SKU}_1.jpg for direct bulk upload, everything converted to uniform JPEG.",
-    outcome: ["250+ disapproved listings resolved", "Every image traceable to its source with a full report", "Weeks of manual sourcing reduced to a single batch run"],
+    summary: "Automatically found and prepared product images for 250+ listings that Google had blocked for having no picture.",
+    old: "Google won't show a shopping listing that has no product image, and 250+ of our products had none — so they were being blocked and couldn't appear in Google Shopping at all. Fixing this by hand meant, for every single product, searching the web for a suitable image, checking it was the right one, downloading it, and renaming the file correctly. Across 250+ products that was weeks of repetitive work.",
+    neu: "I built a tool that does that whole search-and-download job automatically. For each product it searches the web starting with the most precise term — the brand plus the manufacturer's product code — and if that finds nothing, it steps down to broader searches (brand and name, then just the name, then the product code) until it finds an image. It also prefers trustworthy sources in order: the official manufacturer's website first, then Australian medical suppliers, then pharmacies — so the picture is accurate, not just any image off the internet. Every image is saved in the exact file format and naming the website needs, ready to upload in one go rather than one at a time.",
+    outcome: ["250+ blocked listings fixed and able to show in Google Shopping again", "Every image traceable back to where it came from, in a full report", "Weeks of manual searching replaced by a single automated run"],
   },
-  {
+{
     id: "ia-brandlogo",
     title: "Brand Logo Pipeline — 289 Brands",
     tag: "Automation",
     metric: "289 logos, auto-cropped",
-    summary: "Bulk-fetched and auto-trimmed missing brand logos for brand pages.",
-    old: "289 of 380 brand pages were missing their brand logo — sourcing, downloading and cropping each one by hand was the only alternative.",
-    neu: "Extended the image-sourcing model into a brand logo pipeline: reads the brand list from Excel, fetches each logo with a 4-pass query fallback, prioritises official and encyclopedia sources while blocking stock-image sites, then auto-crops whitespace using a two-pass image-difference trim against a corner-detected background colour with clean 8px padding. Resume-safe so interrupted runs skip what's already done.",
-    outcome: ["All 289 logos fetched and cropped in one pipeline", "Consistent tight-cropped presentation across every brand page", "Reusable for any future brand additions"],
+    summary: "Automatically sourced 289 missing brand logos and — the tricky part — trimmed the empty space around each one so they all sat neatly on the page.",
+    old: "Of 380 brand pages on the site, 289 had no logo at all. Beyond just finding each logo, there was a fiddly second problem: logos downloaded off the web come with wildly different amounts of blank space around them, so even once you have them, they look messy and misaligned on the page unless someone manually crops each one. Doing all of that by hand — find, download, then crop 289 times — was the only alternative.",
+    neu: "I reused my image-finding approach to source each logo automatically (reading the brand list straight from an Excel file, and preferring official brand and encyclopedia sources while blocking low-quality stock-image sites). The real work went into solving the neatness problem: the tool automatically detects the background colour from the corners of each logo, then trims away all the surrounding blank space and re-adds a small, even margin — so all 289 logos end up cropped tight and consistent, as if done by hand. It also picks up where it left off if interrupted, so a stopped run never repeats work it's already finished.",
+    outcome: ["All 289 logos found and neatly cropped in one automated run", "Every brand page looks consistent — evenly trimmed, evenly spaced", "Reusable whenever new brands are added, with no manual cropping ever again"],
   },
-  {
+{
     id: "ia-search",
-    title: "Site Search Research & Null-Search Process",
+    title: "Site Search Monitoring — Turning Failed Searches Into Sales",
     tag: "SEO",
-    metric: "BAU process established",
-    summary: "Diagnosed search suggestion behaviour and built an ongoing process to rescue failed searches.",
-    old: "The search bar wouldn't suggest products on partial input — typing \"moli\" returned nothing until customers typed the full brand name. Null searches (searches returning no results) went unmonitored, meaning purchase intent was silently lost.",
-    neu: "Investigated the search engine's partial-match behaviour end-to-end: confirmed fuzziness and query-length config were correct, traced the real cause to a polluted search-term history table, and implemented thesaurus expansions for top brands as the reliable fix. Established a BAU process to periodically review null searches and redirect them to the right products, while evaluating an external search extension — including rewriting the vendor requirements document for search, merchandising and recommendations.",
-    outcome: ["Partial-search fixed for top brand terms", "Recurring null-search review now standard practice", "Investigation also surfaced a bot probe in the search data — escalated as a security concern"],
+    metric: "Weekly BAU process, GA4-driven",
+    summary: "Set up an ongoing weekly process to watch what customers search for — and to catch the searches that return nothing, before they turn into lost sales.",
+    old: "The site collected huge amounts of search data, but nobody was looking at it. Two things were slipping through unnoticed: the searches customers use most often, and the searches that returned no results at all. That second group matters — every time someone searches for a product and sees an empty page, that's a customer with clear buying intent walking away with nothing. Our search bar also isn't AI-driven, so it takes a spelling mistake literally: a shopper typing \"cateter\" instead of \"catheter\" would be told the product doesn't exist, even though it's one of our best sellers.",
+    neu: "I built a proper monitoring process from the ground up. In Google Tag Manager I set up the tracking needed to capture zero-result searches, then used our GA4 data to build a custom report in the Explore area that surfaces both our top searches and those failed searches in one place. Every week I review it: I check what people are searching for most, watch for anything new climbing the list, and flag any popular search with a high bounce rate — the sign that people searched, didn't find what they wanted, and left. For the failed searches I take direct action: where it's a misspelling of a real product (\"cateter\" → \"catheter\"), I add a synonym so the search works; where a page has moved, I set up a redirect so the search still lands somewhere useful. And when I see lots of people searching for something we don't have — because it's out of stock or discontinued — I report it straight to the relevant team to get it restocked, so we stop losing sales on products people are actively trying to buy.",
+    outcome: ["A repeatable weekly process that keeps the site aligned with how customers actually search", "Misspellings of top products now lead customers to the right item instead of a dead end", "Repeated searches for unavailable stock get flagged for restock — recovering sales that were quietly being lost", "Popular searches with high bounce rates get caught early and fixed"],
   },
-  {
+{
     id: "ia-imageenhance",
     title: "Product Image Enhancement Program",
     tag: "Content",
-    metric: "~2,000 images · top 500 SKUs",
-    summary: "Catalogue-wide image quality program: consistent backgrounds, resolution and labelled hero images. Currently in delivery.",
-    old: "Product imagery inherited from dozens of suppliers was wildly inconsistent — mixed backgrounds, resolutions, crops and formats — undermining the store's look and customer trust.",
-    neu: "Designed a tiered strategy: top 500 SKUs get full enhanced treatment (~4 images each, ~2,000 total), the mid-catalogue gets clean standardised pack shots, the long tail gets automated cleanup. Hands-on evaluated four AI tools before selecting one for its reusable template system and — critically for healthcare products — product-pixel preservation, since packaging accuracy is a compliance concern. Formalised in a project charter with a Source → Enhance → Verify → Publish workflow, 10 products/day cadence, supplier media libraries checked before enhancing, and documentation built for team handover.",
-    outcome: ["Consistent layout, background and resolution across the top of the catalogue", "Labelled image sets designed to stand out against competitors", "Compliance-aware approach: product pixels untouched, only backgrounds enhanced", "Fully documented and handover-ready"],
+    status: "in-progress",
+    metric: "~3,000 SKUs · 2–3 images each",
+    summary: "A catalogue-wide program to make product images consistent, professional and distinctive — including AI-generated lifestyle images that set our listings apart from every other supplier selling the same products.",
+    old: "Our product images were inherited from dozens of different suppliers, so they were all over the place — different backgrounds, resolutions, crops and file formats. That inconsistency made the store look untidy and chipped away at customer trust. And because many suppliers sell the exact same healthcare products, our listings looked identical to everyone else's — there was nothing that made a customer choose us on sight.",
+    neu: "I designed a tiered plan so effort goes where it counts: the most important products get fully enhanced image sets, the mid-catalogue gets clean standardised pack shots, and the long tail gets automated cleanup. Before committing, I hands-on tested four AI tools — Gemini, Canva Pro, Claid and ChatGPT — and found each had a different strength: Canva produced the richest-looking images but was hard to steer, struggling to follow a detailed brief, while ChatGPT understood a written prompt far better and returned the right images with near-zero errors on the actual products. So I split the work by what each tool does best — ChatGPT for AI-generated imagery, and Photoroom for editing, chosen for its reusable templates and, crucially for healthcare products, because it leaves the real product pixels untouched so packaging stays accurate. We're now moving to Photoroom's top-tier plan to bulk-produce images across roughly 3,000 products — 2 to 3 images each — using shared templates so the whole catalogue comes out consistent, fast. The standout piece, currently being built, is a script that reads each product's details and, from a predefined prompt, generates a lifestyle image with the product's key feature shown as a label on the pack, then applies it across the range — so our listings look distinct from every other supplier showing the same plain manufacturer photo. The whole thing runs on a Source → Enhance → Verify → Publish workflow, with supplier libraries checked first and full documentation so the team can run it after handover.",
+    outcome: ["Consistent layout, background and resolution across ~3,000 products", "AI-generated lifestyle images designed to stand out from suppliers selling the identical product", "Right tool for each job — ChatGPT for generation, Photoroom for editing — chosen through hands-on testing of four tools", "Compliance-aware: the real product pixels are never altered, only the surrounding image", "Built as a repeatable, documented workflow ready for the team to run"],
   },
-  {
+{
     id: "ia-yotpo",
     title: "Review Quality Audit — 1,300+ Reviews",
     tag: "Data & reporting",
     metric: "57 listing issues surfaced",
-    summary: "Regex-driven audit that turned a pile of reviews into a prioritised listing-fix list.",
-    old: "1,300+ customer reviews sat in an export with no way to systematically find the ones flagging real listing problems — wrong products shipped, image mismatches, incorrect descriptions, size and colour discrepancies.",
-    neu: "Built a Python script with regex pattern matching across review titles and content, outputting a formatted Excel with the original data highlighted plus a filtered sheet of flagged reviews, each colour-coded by match reason (title match, content match, or both) for fast triage.",
-    outcome: ["57 reviews flagging genuine listing issues surfaced from 1,300+", "Colour-coded reasons make triage immediate", "Feeds directly into listing fixes that prevent repeat complaints"],
+    summary: "Automatically scanned 1,300+ customer reviews to pull out the ones reporting real problems with our product listings.",
+    old: "We had over 1,300 customer reviews sitting in a spreadsheet, and somewhere in there were the important ones — customers reporting genuine listing problems like receiving the wrong product, images that didn't match what arrived, incorrect descriptions, or wrong sizes and colours. But with 1,300+ reviews, there was no practical way to find those needles in the haystack by reading through them one by one.",
+    neu: "I wrote a script that reads every review and automatically flags the ones whose wording points to a listing problem — checking both the review title and the full text for the tell-tale phrases. It outputs a tidy Excel file: the full set of reviews with the flagged ones highlighted, plus a separate sheet containing just the problem reviews, each colour-coded by where the issue showed up (in the title, in the review text, or both) so the most clear-cut cases are obvious to deal with first.",
+    outcome: ["Pulled out 57 reviews reporting genuine listing problems from a pile of 1,300+", "Colour-coding shows at a glance which issues are most clear-cut, so they get fixed first", "Fixing the flagged listings stops the same complaint coming back from future customers"],
   },
 ];
 
@@ -541,13 +542,12 @@ function Portfolio() {
         </h1>
         <p className="lede">
           Twenty self-initiated projects across two e-commerce businesses — a 10,000+ SKU
-          healthcare retailer and a global apparel operation. Nobody assigned these:
-          each one was spotted, scoped, delivered and documented for the team, with the
+          healthcare retailer and a global brand. Self initiate:
+          each project were spotted, scoped, delivered and documented for the team, with the
           before, the after and the numbers. Three include live working models you can try.
         </p>
         <div className="chips">
           <span className="chip"><strong>20</strong> self-initiated projects</span>
-          <span className="chip"><strong>10,453</strong> SKUs optimised in one run</span>
           <span className="chip"><strong>8 wks → 4 wks</strong> vs quoted delivery</span>
           <span className="chip"><strong>70%+</strong> enrichment time saved</span>
           <span className="chip"><strong>3</strong> live demos</span>

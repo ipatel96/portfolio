@@ -1253,6 +1253,24 @@ function Portfolio() {
         </div>
       </header>
 
+      <section className="story" aria-label="My story video">
+        <div className="secLabel">Watch my story · 3 min</div>
+        <div className="storyWrap">
+          <video className="storyVideo" controls playsInline preload="metadata" src="ishan-story.mp4#t=0.5">
+            Your browser can't play this video. <a href="ishan-story.mp4">Download it here</a>.
+          </video>
+          <div className="storyText">
+            <h2>From eCommerce Assistant to Specialist</h2>
+            <p>How I started at Converse with no retail background, learned every tool, spotted the repeat work and fixed it, then brought the same instinct to Independence Australia.</p>
+            <ul>
+              <li>Who I am and how I work</li>
+              <li>Converse and Hurley: Assistant to Coordinator</li>
+              <li>Independence Australia: 3.3x Shop by Category, +35% March revenue</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="impact" aria-label="2026 impact">
         <div className="secLabel">2026 impact at a glance</div>
         <div className="impactGrid">
@@ -1623,6 +1641,13 @@ const css = `
   font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
   text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 16px;
 }
+.story { margin-bottom: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+.storyWrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+.storyVideo { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 14px; background: #0f1a17; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(27,42,38,.12); }
+.storyText h2 { font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.25; margin: 0 0 10px; color: var(--ink); }
+.storyText p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 12px; }
+.storyText ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; color: var(--ink); }
+@media (max-width: 760px) { .storyWrap { grid-template-columns: 1fr; } }
 .impact { margin-bottom: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
 .impactGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .impactCard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }

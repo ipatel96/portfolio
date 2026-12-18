@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ishan Patel — E-commerce Operations & Automation Portfolio</title>
-  <meta name="description" content="Interactive portfolio of 20 e-commerce automation and process optimisation projects, with live working demos. Independence Australia and Converse/Hurley." />
-  <meta property="og:title" content="Ishan Patel — E-commerce Operations Portfolio" />
-  <meta property="og:description" content="20 automation projects with live working demos you can try in the browser." />
+  <title>Ishan Patel | eCommerce Growth & Automation Portfolio</title>
+  <meta name="description" content="Interactive portfolio of eCommerce merchandising, search, promotion and automation projects with measured results and live demos. Independence Australia and Converse/Hurley." />
+  <meta property="og:title" content="Ishan Patel | eCommerce Growth Portfolio" />
+  <meta property="og:description" content="eCommerce projects with measured impact: +35% March revenue YoY, 3.3x Shop by Category revenue, and live demos." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
@@ -18,7 +18,7 @@
 const { useState, useEffect, useMemo } = React;
 
 /* ================================================================== */
-/*  SHARED DEMO LOGIC — Meta Title Optimiser (IA)                      */
+/*  SHARED DEMO LOGIC: Meta Title Optimiser (IA)                      */
 /* ================================================================== */
 
 const SUFFIX = " | Independence Australia";
@@ -102,14 +102,14 @@ function MetaTitleDemo() {
 
   const gauge = useMemo(() => {
     const len = result.totalLen;
-    if (len > MAX_TOTAL) return { len, status: "over", label: "Over 60 — Google truncates this" };
-    if (len >= MIN_TOTAL) return { len, status: "optimal", label: "Inside the 55–60 sweet spot" };
-    return { len, status: "short", label: "Under 55 — kept short, not padded" };
+    if (len > MAX_TOTAL) return { len, status: "over", label: "Over 60, Google truncates this" };
+    if (len >= MIN_TOTAL) return { len, status: "optimal", label: "Inside the 55 to 60 sweet spot" };
+    return { len, status: "short", label: "Under 55, kept short, not padded" };
   }, [result]);
 
   return (
     <div className="demoBox">
-      <div className="demoTitle">Live working model — runs the real trimming logic</div>
+      <div className="demoTitle">Live working model: runs the real trimming logic</div>
       <div className="inputRow">
         <input className="nameInput mono" value={input} onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && optimise()} aria-label="Raw product name" />
@@ -155,8 +155,8 @@ function MetaTitleDemo() {
           <div className="gaugeZone" />
           <div className={"gaugeFill " + gauge.status} style={{ width: `${Math.min((gauge.len / 70) * 100, 100)}%` }} />
         </div>
-        <div className="gaugeScale"><span>0</span><span className="zoneLabel">55–60 optimal</span><span>70</span></div>
-        <div className={"gaugeCount " + gauge.status}>{gauge.len} chars — {gauge.label}</div>
+        <div className="gaugeScale"><span>0</span><span className="zoneLabel">55 to 60 optimal</span><span>70</span></div>
+        <div className={"gaugeCount " + gauge.status}>{gauge.len} chars · {gauge.label}</div>
       </div>
 
       <div className="serp">
@@ -170,7 +170,7 @@ function MetaTitleDemo() {
 }
 
 /* ================================================================== */
-/*  DEMO — PDP Copy → HTML Converter (Converse/Hurley)                 */
+/*  DEMO: PDP Copy → HTML Converter (Converse/Hurley)                 */
 /* ================================================================== */
 
 const SAMPLE_COPY = `Chuck Taylor All Star Lift Platform
@@ -214,7 +214,7 @@ function CopyHtmlDemo() {
   const html = useMemo(() => convertCopy(copy), [copy]);
   return (
     <div className="demoBox">
-      <div className="demoTitle">Live working model — paste plain copy, get upload-ready HTML</div>
+      <div className="demoTitle">Live working model: paste plain copy, get upload-ready HTML</div>
       <textarea className="copyInput mono" rows={7} value={copy} onChange={(e) => setCopy(e.target.value)} aria-label="Plain product copy" />
       <div className="convGrid">
         <div>
@@ -226,7 +226,7 @@ function CopyHtmlDemo() {
           <div className="convPreview" dangerouslySetInnerHTML={{ __html: html }} />
         </div>
       </div>
-      <div className="demoFootnote">Converts as you type. In production this ran a whole season's copy export in one pass — ~350 products in ~30 minutes of pre-processing.</div>
+      <div className="demoFootnote">Converts as you type. In production this ran a whole season's copy export in one pass: ~350 products in ~30 minutes of pre-processing.</div>
     </div>
   );
 }
@@ -237,96 +237,319 @@ function CopyHtmlDemo() {
 
 const IA_PROJECTS = [
   {
-    id: "ia-metatitle",
-    title: "Meta Title Optimisation — 10,453 SKUs",
-    tag: "SEO",
-    metric: "Full catalogue in one run",
-    summary: "Python pipeline generated search-optimised titles for every product page without ever dropping a size, colour or dimension.",
-    old: "Titles across the catalogue followed a weak \"Buy [Product] Online\" formula, ran over-length, and dimension formats appeared a dozen different ways — 10x10cm, 15 Cm X 15 Cm, 12.5cmx12.5cm. Rewriting 10,453 titles by hand was a months-long job nobody had capacity for.",
-    neu: "Built a Python pipeline with three guarantees: a dimension normaliser standardising every size format to 10cm x 10cm; a gauge-spec protector for clinical formats like 24gx19mm; and a protected-token system locking sizes, colours, dimensions and pack counts so trimming to the 55–60 character window can never remove details buyers search for. Batch-tested on 50 rows before every full run.",
-    outcome: ["~9,200 titles publish-ready from a single run", "~1,200 automatically flagged for human review — nothing silently wrong", "Zero variant-critical details lost across 10,453 SKUs", "Consistent [Product | Brand] pattern across the whole store"],
-    demo: "metatitle",
+    id: "ia-sbc",
+    title: "Shop by Category Rebuild",
+    tag: "Merchandising",
+    flagship: true,
+    metric: "3.3x tile revenue",
+    summary: "Rebuilt the homepage Shop by Category section around what customers actually buy, turning a section people scrolled past into one of the store's strongest earners.",
+    stats: [
+      { v: "3.3x", l: "revenue from tile clicks" },
+      { v: "+40%", l: "average click conversion" },
+      { v: "19%+", l: "conversion on every tile" },
+      { v: "4.5x", l: "Continence and Nutrition tiles" },
+    ],
+    old: "The homepage section simply repeated the eight mega menu categories, with the same names and the same huge product sets. Each tile opened a giant parent category (Continence Aids alone holds 2,500+ products), so customers scrolled straight past it. The weakest zone, Medical Aids, converted at only 8%.",
+    neu: "I rebuilt the section around customer demand and launched it on 1 September. Tiles got descriptive names, new imagery made with the graphics team, and products picked by performance scores. I moved the section higher on the homepage and added SEO FAQs with the SEO team. The biggest change was focus: instead of opening huge parent categories, each tile now opens a curated set of around 50 to 60 products that customers actually want.",
+    outcome: [
+      "Revenue from tile clicks up 228% (3.3x) over the same 53-day period",
+      "Average click conversion up from 19.8% to 27.8%, and the weakest zone up from 8% to 19%",
+      "Continence and Nutrition tiles up 4.5x, Wound Care 4.2x, Skin Care 3.7x",
+      "The Continence tile alone now earns more than the entire old section did",
+      "Two brand-new tiles (Gentle cleansing and Gloves) created a new revenue stream from nothing",
+      "Measured on desktop only, so the full impact including mobile is higher",
+    ],
+  },
+  {
+    id: "ia-topselling",
+    title: "Top Selling & Recommended Refresh",
+    tag: "Merchandising",
+    flagship: true,
+    metric: "+19.4% sales in Q4",
+    summary: "Turned two homepage product blocks that had never been updated into a quarterly merchandising routine that keeps growing sales.",
+    stats: [
+      { v: "+19.4%", l: "sales, Q4 first 31 days" },
+      { v: "+17.1%", l: "buyers" },
+      { v: "+35.4%", l: "units sold" },
+      { v: "+8.2%", l: "Recommended sales, Q3" },
+    ],
+    old: "The homepage Top Selling and Recommended blocks had never been refreshed. The same products sat there month after month, regardless of season, stock or what was actually selling, so a large part of the range never got prime homepage visibility.",
+    neu: "I set up a quarterly refresh. Each quarter I review performance and rotate products in both blocks so the strongest sellers lead and more of the range gets its turn on the homepage. The first refresh covered 57 products in Q3, and the Q4 refresh went live on 1 November.",
+    outcome: [
+      "Q3: Top Selling sales up 6.4% and Recommended up 8.2% across 57 products",
+      "Q4 first 31 days: sales up 19.4%, buyers up 17.1%, orders up 15.7%",
+      "Q4 units sold up 35.4% and average order value up 3.9%",
+      "Now a quarterly BAU routine, so the gains keep compounding",
+    ],
+  },
+  {
+    id: "ia-pills",
+    title: "Category Pills Navigation",
+    tag: "Merchandising",
+    flagship: true,
+    metric: "24.6% of pill sessions bought",
+    summary: "Added scrolling category pills above the product grid so customers can jump to related categories in one tap, plus promo pills during sale events.",
+    stats: [
+      { v: "2,875", l: "pill clicks in 4 weeks" },
+      { v: "24.6%", l: "of pill sessions bought" },
+      { v: "5,222", l: "items added to cart" },
+      { v: "2.6", l: "items added per session" },
+    ],
+    old: "Category pages were a dead end. A customer browsing Continence Aids who also needed hygiene products had to go back to the menu and start again, and there was no quick way to send shoppers from a category into a live promotion.",
+    neu: "I launched a row of scrolling related-category pills above the product grid in mid-November. I then extended the idea: during promotions, a promo pill (Black Friday Sale, Sale, Cost Savers) appears on every category page to raise the visibility of the event.",
+    outcome: [
+      "2,875 clicks from 1,629 users in about four weeks",
+      "2,009 sessions used a pill and added 5,222 items to cart (2.6 per session)",
+      "About 1 in 4 pill sessions (24.6%) ended in a purchase",
+      "Top pills: Personal Grooming & Hygiene on Continence Aids, Bandages on Wound Care",
+    ],
   },
   {
     id: "ia-category-assign",
-    title: "AI-Assisted Category Assignment — 5,800 SKUs",
+    title: "AI-Assisted Category Assignment: 5,875 SKUs",
     tag: "Automation",
-    metric: "8 wks quoted → 4 wks delivered",
-    summary: "Used AI classification plus human verification to restore navigation visibility for 5,800 uncategorised products.",
-    old: "5,800 styles had no L3 category assigned in the ERP, so they never appeared in the site's category navigation — customers could only find them via the search bar. Reduced visibility with direct revenue impact. The team engaged to fix it quoted a minimum of 8 weeks of manual batch processing.",
-    neu: "Finalised the product list with the product team, used AI tools to classify all 5,800 SKUs into the correct categories at ~80% accuracy, manually verified every assignment, then coordinated the bulk attribute update with the tech team.",
-    outcome: ["Delivered in 4 weeks — half the quoted time (2 weeks of that was external-agency dependency for the bulk update)", "All 5,800 products now navigable under correct categories", "Weeks of pure manual classification eliminated"],
+    flagship: true,
+    metric: "+11.5% orders · 8-week job avoided",
+    summary: "Used AI classification plus full human checking to put 5,875 hidden products back into the store's category navigation.",
+    stats: [
+      { v: "5,875", l: "SKUs restored to navigation" },
+      { v: "+11.5%", l: "orders" },
+      { v: "+11.4%", l: "sales vs last year" },
+      { v: "8 wks", l: "manual job avoided" },
+    ],
+    old: "Around 5,800 styles had no L3 category in the ERP. Some had no category at all, others stopped at L1 or L2. Customers could only find them through search, never by browsing. The tech team estimated at least 8 weeks to fix them manually in batches.",
+    neu: "I finalised the product list with the product team, used AI tools to assign categories (about 80% accurate on the first pass), checked every single result by hand, and then worked with tech on one bulk attribute update. Everything was in place by the end of August.",
+    outcome: [
+      "Sales from these products up 6.0% on the previous 101 days and 11.4% on last year",
+      "Orders up 11.5%, buyers up 8.4%, units up 13.8%",
+      "All 5,875 products now browsable under the right categories",
+      "An 8-week manual job avoided",
+    ],
   },
   {
-    id: "ia-category-reorder",
-    title: "Revenue-Led Category Re-ordering",
-    tag: "Data & reporting",
-    metric: "Projected 18–35% lift · zero cost",
-    summary: "Turned category-level revenue data into a prioritised navigation and SEO plan — no budget, no developer time.",
-    old: "Site navigation had grown by habit rather than by data, and nobody had checked it against what actually sold. When I mapped menu position against category revenue, the gap was stark: the second- and third-highest-earning categories sat at positions 6 and 7, where click-through research shows traffic drops 85–90% versus the top slot. A catch-all \"Other\" category buried a high-performing range behind a label that meant nothing to customers or search engines, and subcategories sat in no meaningful order at all.",
-    neu: "I built the case from the numbers up — pulling category-level revenue, cross-referencing it against menu position and CTR benchmarks, then turning it into a single prioritised proposal: reorder top-level categories highest-revenue-first, rename \"Other\" to \"Personal Care & Hygiene\" for customer clarity and SEO, and sort every sub-level by revenue within its parent. I extended it into a homepage \"Shop by Category\" redesign and a category-page SEO plan, scored each action by effort, impact and owner, and defined the 30- and 90-day CTR and revenue metrics to prove it worked.",
-    outcome: ["Every recommendation deliverable through admin config — zero cost, zero developer time", "Projected 18–35% conversion lift on the affected categories", "Surfaced a high-performing range that customers couldn't find by browsing", "Backed by a category-level revenue dashboard, so the proposal led with evidence, not opinion"],
+    id: "ia-imagescrape",
+    title: "Product Image Recovery: 265 SKUs",
+    tag: "Automation",
+    flagship: true,
+    metric: "+80% buyers",
+    summary: "Automatically found and prepared images for 265 products that Google had blocked for having no picture, then uploaded them all within a week.",
+    stats: [
+      { v: "+57.8%", l: "sales on recovered SKUs" },
+      { v: "+80%", l: "buyers" },
+      { v: "+74%", l: "orders" },
+      { v: "1 wk", l: "vs 7 to 8 weeks quoted" },
+    ],
+    old: "265 products had no image, so Google disapproved them and they couldn't appear in Google Shopping at all. The product team needed at least 7 to 8 weeks, because they would have to contact each supplier one by one.",
+    neu: "I built a tool that does the search-and-download job automatically. For each product it searches with the most precise term first (brand plus manufacturer code) and steps down to broader searches only if needed. It prefers trusted sources in order: the manufacturer's own site, then Australian medical suppliers, then pharmacies. Every image is saved in the exact format and naming the website needs, so the whole batch uploaded in one go in mid-June.",
+    outcome: [
+      "Sales on these products up 57.8% on the period before, and up 104% on last year",
+      "Buyers up 80% and orders up 74%",
+      "All 265 listings live again in Google Shopping",
+      "Done in one week, roughly 6 to 7 weeks faster than the alternative",
+    ],
+  },
+  {
+    id: "ia-merch-march",
+    title: "Category Merchandising & Meta Descriptions",
+    tag: "Merchandising",
+    flagship: true,
+    metric: "March +35% YoY",
+    summary: "Merchandised 1,457 SKUs across every category and bulk-uploaded 8,000+ meta descriptions myself, landing together in a record March.",
+    stats: [
+      { v: "+35%", l: "March revenue YoY" },
+      { v: "+22%", l: "month on month" },
+      { v: "1,457", l: "SKUs merchandised" },
+      { v: "8,000+", l: "meta descriptions, no dev cost" },
+    ],
+    old: "Category pages had not been merchandised as a whole, and thousands of product pages had no meta description. Bulk data changes like this normally went to the tech team, which meant a queue, a cost and a delay.",
+    neu: "From late February into early March I worked through every category, putting the right products in the right positions. In the same window I found a way to bulk upload meta descriptions myself, tested it, and uploaded all 8,000+ in one week, with no developer time.",
+    outcome: [
+      "March 2026 revenue up 35% year on year and 22% month on month",
+      "All 8,000+ SKUs now have meta descriptions",
+      "The same method lets the team handle future bulk updates in-house",
+    ],
+  },
+  {
+    id: "ia-search",
+    title: "Site Search Optimisation & Weekly Gap Checks",
+    tag: "SEO",
+    flagship: true,
+    metric: "29% lower search bounce",
+    summary: "Built a weekly process that watches what customers search for, fixes failed searches and curates results for the highest-traffic terms.",
+    stats: [
+      { v: "29%", l: "lower bounce on top 8 terms" },
+      { v: "64%", l: "lower bounce for Sorbact" },
+      { v: "+30%", l: "searches for wipes" },
+      { v: "5", l: "weekly BAU checks set up" },
+    ],
+    old: "The site collected huge amounts of search data, but nobody was looking at it. Searches that returned nothing were invisible, and because the search bar isn't AI-driven it takes misspellings literally: a shopper typing \"cateter\" was told one of our best sellers didn't exist.",
+    neu: "I set up tracking in Google Tag Manager to capture zero-result searches and built a GA4 report showing top searches and failed searches together. Every week I add synonyms for misspellings, set redirects for moved pages, and report demand for out-of-stock products to get them restocked. From 30 July I also curated the results for eight high-volume terms so the best sellers appear first. With a colleague, I turned the gaps that leak revenue into five weekly checks: replacement products, 404 pages, out-of-stock items, zero-result searches and top-search merchandising.",
+    outcome: [
+      "Bounce rate across the eight curated terms down 29% (4.52% to 3.19%)",
+      "Sorbact bounce down 64%, bed pads 59%, catheter 31%, gloves 24%, Molicare 22%",
+      "Searches for these terms up 6% while overall traffic dipped 5%; wipes alone up 30%",
+      "Five weekly BAU checks now keep the store aligned with how customers search",
+    ],
+  },
+  {
+    id: "ia-promo",
+    title: "Promotion Setup System: 100% Accuracy",
+    tag: "Promotions",
+    metric: "100% accuracy · 0 complaints",
+    summary: "Rebuilt how promotions are set up, with a detailed checklist and record for every promo, so every launch and take-down goes right first time.",
+    stats: [
+      { v: "100%", l: "promotions accurate and on time" },
+      { v: "0", l: "complaints about setup errors" },
+      { v: "15", l: "go-live checks" },
+      { v: "10", l: "take-down checks" },
+    ],
+    old: "Promotion setup touches many moving parts: blocks, pages, category copy, schedules, catalogue price rules and overlays. Without a fixed process, small misses were easy to make and only found once customers saw them.",
+    neu: "I created a detailed checklist and a record for every promotion, covering every element from blocks and pages to price rules and overlays, plus 15 go-live checks and 10 take-down checks. When a campaign launches on a weekend, I check every key detail so it goes live smoothly.",
+    outcome: [
+      "Every promotion delivered on time with 100% accuracy",
+      "Zero complaints about setup errors",
+      "A repeatable process anyone on the team can follow",
+    ],
+  },
+  {
+    id: "ia-promo-toolkit",
+    title: "Onsite Promotion Toolkit",
+    tag: "Promotions",
+    metric: "6 features built in-house",
+    summary: "Built a set of onsite features that put offers in front of customers, mostly without developer time: an Offers menu, cart promo block, PLP content tiles and more.",
+    stats: [
+      { v: "602", l: "Offers menu sessions" },
+      { v: "62%", l: "of cart block interactions added to cart" },
+      { v: "17", l: "categories with content tiles" },
+      { v: "0", l: "dev tickets for most features" },
+    ],
+    old: "Customers had nowhere to find products on promotion, the site had no built-in way to show key messages like free delivery, and promotions were invisible once a customer reached a category page or the cart.",
+    neu: "I planned, tested and deployed a set of features: an Offers tab in the main menu with a BAU process to keep it current; a top rotating bar for key messages (until the new Hyvä theme provided one); side-by-side homepage content tiles; content tiles inside category product grids with the DPAD team; and a promo product block on the cart page, trialled on staging and launched for Black Friday.",
+    outcome: [
+      "Offers menu: 602 sessions from 519 users since launch in May",
+      "Cart promo block: 39 interactions and 24 add-to-carts in its first tracked week",
+      "PLP content tiles live on 17 categories, making promotions noticeably more visible",
+      "Every feature now part of BAU for all promotions",
+    ],
+  },
+  {
+    id: "ia-brandlogo",
+    title: "Brand Logo Pipeline: 330+ Brand Pages",
+    tag: "Automation",
+    metric: "Every brand page now branded",
+    summary: "Automatically sourced and neatly cropped missing brand logos so every brand page is instantly recognisable.",
+    stats: [
+      { v: "330+", l: "brand pages now branded" },
+      { v: "289", l: "logos auto-sourced and cropped" },
+      { v: "100%", l: "brand page coverage" },
+    ],
+    old: "Most brand pages had no logo. Logos downloaded from the web also come with wildly different amounts of blank space around them, so even once found, each one would need cropping by hand to look neat on the page.",
+    neu: "I reused my image-finding approach to source each logo automatically from an Excel brand list, preferring official sources and blocking low-quality stock sites. The tool then detects the background colour from each logo's corners, trims away the empty space and re-adds a small, even margin, so every logo comes out cropped tight and consistent. It also resumes where it left off if interrupted.",
+    outcome: [
+      "Logos live on 330+ brand pages, so customers recognise a brand straight away",
+      "Consistent, evenly trimmed logos across the whole store",
+      "Reusable whenever new brands are added",
+    ],
+  },
+  {
+    id: "ia-metatitle",
+    title: "Meta Title Optimisation: 10,453 SKUs",
+    tag: "SEO",
+    metric: "Full catalogue in one run",
+    summary: "A Python pipeline that generated search-optimised titles for every product page without ever dropping a size, colour or dimension.",
+    stats: [
+      { v: "10,453", l: "SKUs in one run" },
+      { v: "~88%", l: "publish-ready first time" },
+      { v: "0", l: "variant details lost" },
+    ],
+    old: "Titles followed a weak \"Buy [Product] Online\" formula, ran over-length, and dimensions appeared a dozen different ways: 10x10cm, 15 Cm X 15 Cm, 12.5cmx12.5cm. Rewriting 10,453 titles by hand was a months-long job nobody had capacity for.",
+    neu: "I built a Python pipeline with three guarantees: a dimension normaliser that standardises every size format to 10cm x 10cm; a protector for clinical gauge formats like 24gx19mm; and a protected-token system that locks sizes, colours, dimensions and pack counts so trimming to the 55 to 60 character window can never remove details buyers search for. Every full run was batch-tested on 50 rows first.",
+    outcome: [
+      "About 9,200 titles publish-ready from a single run",
+      "About 1,200 automatically flagged for human review, so nothing is silently wrong",
+      "Zero variant-critical details lost across 10,453 SKUs",
+      "One consistent [Product | Brand] pattern across the whole store",
+    ],
+    demo: "metatitle",
+  },
+  {
+    id: "ia-sitehealth",
+    title: "Site Health, SEO & Anomaly Alerts",
+    tag: "SEO",
+    metric: "60+ site issues fixed",
+    summary: "Proactively tests the site, gets fixes over the line, delivers SEO work with the SEO team, and set up real-time alerts that catch bot attacks early.",
+    stats: [
+      { v: "60+", l: "site issues found and fixed" },
+      { v: "7", l: "SEO initiatives completed" },
+      { v: "5", l: "real-time GA4 alerts" },
+    ],
+    old: "Site issues were often found only after customers hit them, and repeated traffic anomalies from bot attacks were distorting data with no early warning.",
+    neu: "I test the site proactively, raise tickets with tech and do the testing myself to get fixes released. Alongside BAU, I execute SEO tasks with the SEO team, including schema, pagination and category copy fixes. I also set up five real-time GA4 alerts (daily users, views, events, key events and revenue) so unusual activity is flagged to tech straight away.",
+    outcome: [
+      "60+ site issues found and fixed this year",
+      "7 SEO initiatives completed",
+      "Bot-driven anomalies now flagged in real time instead of discovered later",
+    ],
   },
   {
     id: "ia-price",
     title: "Competitor Price Intelligence Tool",
     tag: "Data & reporting",
     metric: "3 cheapest AU prices, automated",
-    summary: "A self-built pricing tool that pulls live competitor prices from across the Australian market — after off-the-shelf options were ruled out by IT policy and cost.",
-    old: "To price competitively, we needed to know what other Australian retailers were charging for the same products. But the usual routes were closed: browser price-comparison extensions are blocked under IT policy, and every third-party competitor-pricing tool came with an ongoing subscription cost. That left manual checking — searching each product one by one across retail sites — which was far too slow to do across the catalogue, so at scale it simply wasn't happening.",
-    neu: "Rather than pay for a tool we couldn't install anyway, we set out to build our own. The first attempts hit hard walls: scraping Google directly was blocked outright, and Google's official Custom Search API ran into its own limits. We eventually landed on Serper — a search API that reliably returned live results. From there the tool took shape: for each product it searches by manufacturer code and brand, reads the prices straight out of the search result snippets, keeps only Australian retail domains, filters out our own store, and writes the three cheapest competitor prices — each with a clickable link to its source — into a clean, formatted Excel report. We ran it across a continence range as the first analysis, colour-coding each product by how exposed our price was.",
-    outcome: ["Market-wide price visibility with no subscription cost and nothing to install", "Colour-coded risk tiers make it obvious at a glance where our pricing is off", "Live source links mean every price can be verified in one click", "Honest limitation, documented: a few major chains block automated access and stay on a manual checklist"],
+    summary: "A self-built tool that pulls live competitor prices from across the Australian market, after off-the-shelf options were ruled out by IT policy and cost.",
+    old: "To price competitively we needed to know what other Australian retailers were charging. Browser price-comparison extensions were blocked by IT policy and every competitor-pricing tool carried an ongoing subscription, which left checking products one by one: far too slow to do across the catalogue.",
+    neu: "Scraping Google directly was blocked and Google's Custom Search API hit its own limits, so I moved to the Serper search API. For each product the tool searches by manufacturer code and brand, reads prices from the result snippets, keeps only Australian retail sites, removes our own store, and writes the three cheapest competitor prices with source links into a formatted Excel report, colour-coded by how exposed our price is.",
+    outcome: [
+      "Market-wide price visibility with no subscription and nothing to install",
+      "Colour-coded risk tiers show at a glance where pricing needs attention",
+      "Every price verifiable in one click via its source link",
+      "Used to guide promotional pricing, including the December Cost Saver campaign",
+    ],
   },
   {
-    id: "ia-imagescrape",
-    title: "Product Image Recovery — 250+ SKUs",
-    tag: "Automation",
-    metric: "250+ listings recovered",
-    summary: "Automatically found and prepared product images for 250+ listings that Google had blocked for having no picture.",
-    old: "Google won't show a shopping listing that has no product image, and 250+ of our products had none — so they were being blocked and couldn't appear in Google Shopping at all. Fixing this by hand meant, for every single product, searching the web for a suitable image, checking it was the right one, downloading it, and renaming the file correctly. Across 250+ products that was weeks of repetitive work.",
-    neu: "I built a tool that does that whole search-and-download job automatically. For each product it searches the web starting with the most precise term — the brand plus the manufacturer's product code — and if that finds nothing, it steps down to broader searches (brand and name, then just the name, then the product code) until it finds an image. It also prefers trustworthy sources in order: the official manufacturer's website first, then Australian medical suppliers, then pharmacies — so the picture is accurate, not just any image off the internet. Every image is saved in the exact file format and naming the website needs, ready to upload in one go rather than one at a time.",
-    outcome: ["250+ blocked listings fixed and able to show in Google Shopping again", "Every image traceable back to where it came from, in a full report", "Weeks of manual searching replaced by a single automated run"],
+    id: "ia-yotpo",
+    title: "Review Quality Audit: 1,300+ Reviews",
+    tag: "Data & reporting",
+    metric: "57 listing issues surfaced",
+    summary: "Automatically scanned 1,300+ customer reviews to pull out the ones reporting real problems with product listings.",
+    old: "Over 1,300 reviews sat in a spreadsheet, and somewhere in there were customers reporting wrong products, mismatched images, incorrect descriptions or wrong sizes. Reading them one by one wasn't practical.",
+    neu: "I wrote a script that reads every review title and body and flags wording that points to a listing problem. It outputs an Excel file with the flagged reviews highlighted, plus a separate sheet of just the problem reviews, colour-coded by where the issue appeared so the clearest cases get fixed first.",
+    outcome: [
+      "57 genuine listing problems pulled from 1,300+ reviews",
+      "Clear priority order, so the most obvious issues are fixed first",
+      "Fixing them stops the same complaint coming back from future customers",
+    ],
   },
   {
-    id: "ia-brandlogo",
-    title: "Brand Logo Pipeline — 289 Brands",
-    tag: "Automation",
-    metric: "289 logos, auto-cropped",
-    summary: "Automatically sourced 289 missing brand logos and — the tricky part — trimmed the empty space around each one so they all sat neatly on the page.",
-    old: "Of 380 brand pages on the site, 289 had no logo at all. Beyond just finding each logo, there was a fiddly second problem: logos downloaded off the web come with wildly different amounts of blank space around them, so even once you have them, they look messy and misaligned on the page unless someone manually crops each one. Doing all of that by hand — find, download, then crop 289 times — was the only alternative.",
-    neu: "I reused my image-finding approach to source each logo automatically (reading the brand list straight from an Excel file, and preferring official brand and encyclopedia sources while blocking low-quality stock-image sites). The real work went into solving the neatness problem: the tool automatically detects the background colour from the corners of each logo, then trims away all the surrounding blank space and re-adds a small, even margin — so all 289 logos end up cropped tight and consistent, as if done by hand. It also picks up where it left off if interrupted, so a stopped run never repeats work it's already finished.",
-    outcome: ["All 289 logos found and neatly cropped in one automated run", "Every brand page looks consistent — evenly trimmed, evenly spaced", "Reusable whenever new brands are added, with no manual cropping ever again"],
-  },
-  {
-    id: "ia-search",
-    title: "Site Search Monitoring — Turning Failed Searches Into Sales",
-    tag: "SEO",
-    metric: "Weekly BAU process, GA4-driven",
-    summary: "Set up an ongoing weekly process to watch what customers search for — and to catch the searches that return nothing, before they turn into lost sales.",
-    old: "The site collected huge amounts of search data, but nobody was looking at it. Two things were slipping through unnoticed: the searches customers use most often, and the searches that returned no results at all. That second group matters — every time someone searches for a product and sees an empty page, that's a customer with clear buying intent walking away with nothing. Our search bar also isn't AI-driven, so it takes a spelling mistake literally: a shopper typing \"cateter\" instead of \"catheter\" would be told the product doesn't exist, even though it's one of our best sellers.",
-    neu: "I built a proper monitoring process from the ground up. In Google Tag Manager I set up the tracking needed to capture zero-result searches, then used our GA4 data to build a custom report in the Explore area that surfaces both our top searches and those failed searches in one place. Every week I review it: I check what people are searching for most, watch for anything new climbing the list, and flag any popular search with a high bounce rate — the sign that people searched, didn't find what they wanted, and left. For the failed searches I take direct action: where it's a misspelling of a real product (\"cateter\" → \"catheter\"), I add a synonym so the search works; where a page has moved, I set up a redirect so the search still lands somewhere useful. And when I see lots of people searching for something we don't have — because it's out of stock or discontinued — I report it straight to the relevant team to get it restocked, so we stop losing sales on products people are actively trying to buy.",
-    outcome: ["A repeatable weekly process that keeps the site aligned with how customers actually search", "Misspellings of top products now lead customers to the right item instead of a dead end", "Repeated searches for unavailable stock get flagged for restock — recovering sales that were quietly being lost", "Popular searches with high bounce rates get caught early and fixed"],
+    id: "ia-category-reorder",
+    title: "Revenue-Led Category Re-ordering",
+    tag: "Data & reporting",
+    status: "in-progress",
+    metric: "Live on staging · zero cost",
+    summary: "Turned category revenue data into a new menu order for every level of navigation, delivered entirely through admin configuration.",
+    old: "Site navigation had grown by habit rather than by data. When I mapped menu position against category revenue, the second- and third-highest-earning categories sat at positions 6 and 7, where research shows traffic drops 85 to 90% versus the top slot. A catch-all \"Other\" category hid a strong range behind a label that meant nothing to customers or search engines.",
+    neu: "I built the case from the numbers up with a category revenue dashboard, then planned the change end to end: top-level categories ordered by revenue, \"Other\" renamed to \"Personal Care & Hygiene\", and every sub-level sorted by revenue within its parent. Each action was scored by effort, impact and owner, with 30- and 90-day metrics defined to prove the result. The new L1, L2 and L3 order is live on staging and heading to production.",
+    outcome: [
+      "Zero cost and zero developer time: everything delivered through admin config",
+      "Projected 18 to 35% conversion lift on the affected categories",
+      "Brings a high-performing range customers couldn't find back into view",
+    ],
   },
   {
     id: "ia-imageenhance",
     title: "Product Image Enhancement Program",
     tag: "Content",
     status: "in-progress",
-    metric: "~3,000 SKUs · 2–3 images each",
-    summary: "A catalogue-wide program to make product images consistent, professional and distinctive — including AI-generated lifestyle images that set our listings apart from every other supplier selling the same products.",
-    old: "Our product images were inherited from dozens of different suppliers, so they were all over the place — different backgrounds, resolutions, crops and file formats. That inconsistency made the store look untidy and chipped away at customer trust. And because many suppliers sell the exact same healthcare products, our listings looked identical to everyone else's — there was nothing that made a customer choose us on sight.",
-    neu: "I designed a tiered plan so effort goes where it counts: the most important products get fully enhanced image sets, the mid-catalogue gets clean standardised pack shots, and the long tail gets automated cleanup. Before committing, I hands-on tested four AI tools — Gemini, Canva Pro, Claid and ChatGPT — and found each had a different strength: Canva produced the richest-looking images but was hard to steer, struggling to follow a detailed brief, while ChatGPT understood a written prompt far better and returned the right images with near-zero errors on the actual products. So I split the work by what each tool does best — ChatGPT for AI-generated imagery, and Photoroom for editing, chosen for its reusable templates and, crucially for healthcare products, because it leaves the real product pixels untouched so packaging stays accurate. We're now moving to Photoroom's top-tier plan to bulk-produce images across roughly 3,000 products — 2 to 3 images each — using shared templates so the whole catalogue comes out consistent, fast. The standout piece, currently being built, is a script that reads each product's details and, from a predefined prompt, generates a lifestyle image with the product's key feature shown as a label on the pack, then applies it across the range — so our listings look distinct from every other supplier showing the same plain manufacturer photo. The whole thing runs on a Source → Enhance → Verify → Publish workflow, with supplier libraries checked first and full documentation so the team can run it after handover.",
-    outcome: ["Consistent layout, background and resolution across ~3,000 products", "AI-generated lifestyle images designed to stand out from suppliers selling the identical product", "Right tool for each job — ChatGPT for generation, Photoroom for editing — chosen through hands-on testing of four tools", "Compliance-aware: the real product pixels are never altered, only the surrounding image", "Built as a repeatable, documented workflow ready for the team to run"],
-  },
-  {
-    id: "ia-yotpo",
-    title: "Review Quality Audit — 1,300+ Reviews",
-    tag: "Data & reporting",
-    metric: "57 listing issues surfaced",
-    summary: "Automatically scanned 1,300+ customer reviews to pull out the ones reporting real problems with our product listings.",
-    old: "We had over 1,300 customer reviews sitting in a spreadsheet, and somewhere in there were the important ones — customers reporting genuine listing problems like receiving the wrong product, images that didn't match what arrived, incorrect descriptions, or wrong sizes and colours. But with 1,300+ reviews, there was no practical way to find those needles in the haystack by reading through them one by one.",
-    neu: "I wrote a script that reads every review and automatically flags the ones whose wording points to a listing problem — checking both the review title and the full text for the tell-tale phrases. It outputs a tidy Excel file: the full set of reviews with the flagged ones highlighted, plus a separate sheet containing just the problem reviews, each colour-coded by where the issue showed up (in the title, in the review text, or both) so the most clear-cut cases are obvious to deal with first.",
-    outcome: ["Pulled out 57 reviews reporting genuine listing problems from a pile of 1,300+", "Colour-coding shows at a glance which issues are most clear-cut, so they get fixed first", "Fixing the flagged listings stops the same complaint coming back from future customers"],
+    metric: "~3,000 SKUs · 2 to 3 images each",
+    summary: "A catalogue-wide program to make product images consistent and distinctive, including AI-generated lifestyle images that set our listings apart.",
+    old: "Product images came from dozens of suppliers, with different backgrounds, resolutions and crops, which made the store look untidy. And because many suppliers sell identical products, our listings looked the same as everyone else's.",
+    neu: "I designed a tiered plan: top products get full enhanced image sets, the mid-catalogue gets clean standardised pack shots, and the long tail gets automated cleanup. I tested four AI tools hands-on (Gemini, Canva Pro, Claid and ChatGPT) and split the work by strength: ChatGPT for generated imagery and Photoroom for editing, because it leaves real product pixels untouched so packaging stays accurate. A script is being built to generate a lifestyle image per product with its key feature labelled, all on a Source, Enhance, Verify, Publish workflow.",
+    outcome: [
+      "Consistent layout, background and resolution across ~3,000 products",
+      "Lifestyle images designed to stand out from suppliers selling the same product",
+      "Compliance-aware: real product pixels are never altered",
+      "Documented, repeatable workflow the team can run",
+    ],
   },
 ];
 
@@ -337,13 +560,13 @@ const CH_PROJECTS = [
     tag: "Automation",
     metric: "70%+ time saved",
     summary: "Automated seasonal product enrichment across 350+ products per season.",
-    old: "Enrichment was fully manual — hours of repetitive HTML formatting, copy-pasting and data prep every season, with a high risk of human error creeping into product pages.",
+    old: "Enrichment was fully manual: hours of repetitive HTML formatting, copy-pasting and data prep every season, with a high risk of human error creeping into product pages.",
     neu: "I built an automated enrichment flow that handles the HTML formatting and data preparation end to end. The trickiest part was slotting automation into an existing manual process without breaking what already worked. The time saving speaks for itself:",
     table: {
       cols: ["Brand", "Batch size", "Before", "After", "Time saved"],
       rows: [
-        ["Converse", "200 products", "15–16 hrs", "3.5–4.5 hrs", "~72%"],
-        ["Hurley", "100 products", "9–10 hrs", "2.5–3.5 hrs", "~68%"],
+        ["Converse", "200 products", "15 to 16 hrs", "3.5 to 4.5 hrs", "~72%"],
+        ["Hurley", "100 products", "9 to 10 hrs", "2.5 to 3.5 hrs", "~68%"],
       ],
     },
     outcome: ["70%+ time saved on both brands", "Drastically reduced manual errors", "Consistently structured HTML output", "Scales across 350+ seasonal products"],
@@ -353,9 +576,9 @@ const CH_PROJECTS = [
     title: "Auto Product Name Generation",
     tag: "Automation",
     metric: "1.5 hrs → under 1 min",
-    summary: "A script that builds accurate, correctly-formatted product names from raw product data — handling the brand rules and exceptions a spreadsheet formula couldn't.",
-    old: "Product names were written by hand, one at a time, by reading each product's description and typing the name into the PIM. Naming 100 products took around 1.5 hours of repetitive, error-prone work. A simple spreadsheet formula couldn't replace it, because naming wasn't one fixed pattern — it depended on the brand, the product type, and a web of if-this-then-that exceptions that had to be applied case by case.",
-    neu: "I built a script that encodes all of that naming logic in one place: the brand-specific rules, the conditional exceptions, and the required naming template, so it can read raw product attributes and assemble the correctly-formatted name for each one automatically. Because the rules live in the script rather than in someone's head, every name comes out consistent and to standard — no matter who runs it. An extended version covering a full 350–400 product season is in refinement.",
+    summary: "A script that builds accurate, correctly-formatted product names from raw product data, handling the brand rules and exceptions a spreadsheet formula couldn't.",
+    old: "Product names were written by hand, one at a time, by reading each product's description and typing the name into the PIM. Naming 100 products took around 1.5 hours of repetitive, error-prone work. A simple spreadsheet formula couldn't replace it, because naming wasn't one fixed pattern: it depended on the brand, the product type, and a web of if-this-then-that exceptions that had to be applied case by case.",
+    neu: "I built a script that encodes all of that naming logic in one place: the brand-specific rules, the conditional exceptions, and the required naming template, so it can read raw product attributes and assemble the correctly-formatted name for each one automatically. Because the rules live in the script rather than in someone's head, every name comes out consistent and to standard, no matter who runs it. An extended version covering a full 350 to 400 product season is in refinement.",
     outcome: ["Naming 100 products dropped from ~1.5 hours to under a minute", "Brand rules and naming exceptions applied consistently every time", "Removes a repetitive, error-prone manual task entirely", "Frees the team to review and QA rather than type names by hand"],
   },
   {
@@ -364,7 +587,7 @@ const CH_PROJECTS = [
     tag: "Content",
     metric: "40 hrs/yr → 2 hrs/yr",
     summary: "Bulk-converts product page copy into upload-ready HTML.",
-    old: "PDP copy for each style was manually pasted into templates at the config level. With ~350 products per season at ~2 minutes each, that was ~10 hours per season — roughly 40 hours a year.",
+    old: "PDP copy for each style was manually pasted into templates at the config level. With ~350 products per season at ~2 minutes each, that was ~10 hours per season, roughly 40 hours a year.",
     neu: "Global copy export files are pre-converted into structured HTML and merged into enrichment files for bulk upload. The whole season now needs about 30 minutes of pre-processing up front.",
     outcome: ["Reduced from ~40 hours/year to ~2 hours/year", "Consistent HTML structure on every product page", "Copy uploads in bulk instead of one by one"],
     demo: "copyhtml",
@@ -375,7 +598,7 @@ const CH_PROJECTS = [
     tag: "Content",
     metric: "Zero guesswork copy",
     summary: "Seasonal brand copy sourced at scale and bulk-uploaded.",
-    old: "Copy for each Converse Haddad product was written manually from scratch, then uploaded individually — slow, and the copy often had to be guessed rather than sourced.",
+    old: "Copy for each Converse Haddad product was written manually from scratch, then uploaded individually: slow, and the copy often had to be guessed rather than sourced.",
     neu: "Coordinated with the Haddad team to receive official seasonal copy files. These are converted to HTML and bulk-uploaded through enrichment CSV files.",
     outcome: ["Eliminates copy guesswork", "Faster uploads every season", "Accurate, brand-aligned copy"],
   },
@@ -385,7 +608,7 @@ const CH_PROJECTS = [
     tag: "Automation",
     metric: "1 hr saved weekly",
     summary: "Weekly automated sold-out lists replace manual category sweeps.",
-    old: "Finding sold-out products meant browsing categories manually, copying SKUs, and disabling them one by one in Magento — every week.",
+    old: "Finding sold-out products meant browsing categories manually, copying SKUs, and disabling them one by one in Magento, every week.",
     neu: "Phase 1: built Magento product-grid filters to surface sold-out products instantly. Phase 2: worked with a developer to automate weekly sold-out SKU lists (config + simple), emailed and bulk-disabled via CSV.",
     outcome: ["Saves an hour every single week", "Critical during peak trading", "No more one-by-one disabling"],
   },
@@ -395,7 +618,7 @@ const CH_PROJECTS = [
     tag: "Content",
     metric: "Exact HEX, every time",
     summary: "Replaced eyeballed swatches with precise colour picking.",
-    old: "Swatch colours were chosen by eyeballing product images — slow, subjective, and often visibly wrong on site.",
+    old: "Swatch colours were chosen by eyeballing product images: slow, subjective, and often visibly wrong on site.",
     neu: "Introduced a colour-picker workflow that reads exact HEX codes from product imagery. A bulk swatch selection tool is in progress to scale this across large batches.",
     outcome: ["Visibly better colour accuracy on site", "Faster swatch selection", "Bulk tooling in progress"],
   },
@@ -403,11 +626,11 @@ const CH_PROJECTS = [
     id: "ch-video",
     title: "PDP Video Upload Automation",
     tag: "Automation",
-    metric: "2+ hrs → 20–30 min",
+    metric: "2+ hrs → 20 to 30 min",
     summary: "Video platform API settings + bulk CSV link uploads.",
     old: "Every video was uploaded and configured by hand, then linked into Magento for config and simple SKUs. Thirty styles meant adjusting 30 videos and inserting links into ~360 SKUs.",
     neu: "Two-part fix: worked with a developer on an API extension that applies the required settings to all videos automatically, and enabled bulk upload of every video link via CSV.",
-    outcome: ["Hours of setup replaced by a two-click API process", "Monthly upload time cut from 2+ hours to 20–30 minutes"],
+    outcome: ["Hours of setup replaced by a two-click API process", "Monthly upload time cut from 2+ hours to 20 to 30 minutes"],
   },
   {
     id: "ch-poreceipt",
@@ -435,48 +658,62 @@ const CH_PROJECTS = [
     tag: "Process design",
     metric: "100% coverage",
     summary: "Redesigned seasonal intake so no style is ever missed.",
-    old: "Styles were frequently missing from seasonal critical path sheets, discovered only after stock arrived — forcing rushed mid-season enrichment and setup.",
+    old: "Styles were frequently missing from seasonal critical path sheets, discovered only after stock arrived, forcing rushed mid-season enrichment and setup.",
     neu: "Coordinated with the merchandising team to supply full seasonal style lists, cross-checked against BI exports at the start of each season. Gaps are fixed before enrichment begins, with internal checks added along the way.",
     outcome: ["100% coverage of seasonal styles", "No missed-style issues reported since implementation"],
   },
   {
     id: "ch-merch",
     title: "Merchandising Pre-processing Automation",
-    tag: "Automation",
+    tag: "Merchandising",
     metric: "65% less manual work",
-    summary: "A script that does the entire first pass of category merchandising automatically — sorting by revenue, stock, gender, type and collection the same way a merchandiser would, in seconds instead of hours.",
-    old: "Every category page had to be merchandised by hand, every time products changed. That meant manually arranging each category into the right order — the correct product-type and collection sequence, best-performing and best-stocked lines pulled to the top, similar styles grouped together, and the visual layout rules kept intact. Across a full catalogue of categories this was slow, repetitive, and easy to get subtly wrong.",
-    neu: "I built a script that automates that entire first pass, applying the same logic a merchandiser would — but weighing more factors at once than is practical by hand. The core idea is to prioritise by revenue and stock together, not either alone. Take two products in a category: Product A is a top earner but down to its last few units, while Product B earns a little less but is fully stocked. Sorting by revenue alone would push A to the top — sending customers to something about to sell out. Sorting by stock alone would bury genuinely strong sellers. By weighing both, the script surfaces the lines that are both worth selling and available to sell, so the prime top-of-page spots convert the traffic they get. It then orders within that by gender, product type and collection, groups similar styles for cleaner browsing, and preserves the visual layout rules — leaving the team a fully pre-sorted layout to review and fine-tune rather than build from scratch.",
-    outcome: ["Cut the manual merchandising workload by 65%", "Prioritises by revenue and stock together — surfacing lines that both sell and are in stock", "Consistent sorting by gender, type and collection applied the same way across every category", "Team shifts from arranging products by hand to reviewing and refining a ready-made layout"],
+    summary: "A script that does the entire first pass of category merchandising automatically, sorting by revenue, stock, gender, type and collection the same way a merchandiser would, in seconds instead of hours.",
+    old: "Every category page had to be merchandised by hand, every time products changed. That meant manually arranging each category into the right order: the correct product-type and collection sequence, best-performing and best-stocked lines pulled to the top, similar styles grouped together, and the visual layout rules kept intact. Across a full catalogue of categories this was slow, repetitive, and easy to get subtly wrong.",
+    neu: "I built a script that automates that entire first pass, applying the same logic a merchandiser would, but weighing more factors at once than is practical by hand. The core idea is to prioritise by revenue and stock together, not either alone. Take two products in a category: Product A is a top earner but down to its last few units, while Product B earns a little less but is fully stocked. Sorting by revenue alone would push A to the top, sending customers to something about to sell out. Sorting by stock alone would bury genuinely strong sellers. By weighing both, the script surfaces the lines that are both worth selling and available to sell, so the prime top-of-page spots convert the traffic they get. It then orders within that by gender, product type and collection, groups similar styles for cleaner browsing, and preserves the visual layout rules, leaving the team a fully pre-sorted layout to review and fine-tune rather than build from scratch.",
+    outcome: ["Cut the manual merchandising workload by 65%", "Prioritises by revenue and stock together, surfacing lines that both sell and are in stock", "Consistent sorting by gender, type and collection applied the same way across every category", "Team shifts from arranging products by hand to reviewing and refining a ready-made layout"],
   },
 ];
 
-const TAGS = ["All", "SEO", "Automation", "Content", "Data & reporting", "Process design"];
+const TAGS = ["All", "Merchandising", "SEO", "Promotions", "Automation", "Content", "Data & reporting", "Process design"];
 
-const PRINCIPLES = [
-  { h: "Prioritise by revenue, not by noise", p: "Effort goes where the commercial impact is. I tier catalogues and navigation by what actually earns, so the highest-value work happens first — not whatever shouts loudest." },
-  { h: "Build it to outlast me", p: "Every fix ships as a documented, repeatable process the team can run without me — a weekly routine or a reusable tool, not a one-off I have to babysit." },
-  { h: "Evaluate before committing", p: "Tools and approaches get tested on fitness-for-purpose — reliability, cost, compliance — before rollout, so the choice is defensible, not driven by hype." },
-  { h: "Let the data make the case", p: "Proposals lead with evidence and defined success metrics, so decisions rest on what the numbers show and impact can be proven after the fact." },
+const IMPACT = [
+  { v: "+35%", l: "March revenue year on year, after merchandising 1,457 SKUs" },
+  { v: "3.3x", l: "revenue from the rebuilt Shop by Category section" },
+  { v: "+19.4%", l: "sales from the Q4 Top Selling & Recommended refresh" },
+  { v: "+80%", l: "buyers on 265 products recovered for Google Shopping" },
+  { v: "+11.5%", l: "orders on 5,875 products returned to navigation" },
+  { v: "29%", l: "lower bounce on the highest-traffic search terms" },
+  { v: "100%", l: "promotion setup accuracy, with zero complaints" },
+  { v: "15+ wks", l: "of waiting avoided by doing the work in-house" },
 ];
 
-/* ================================================================== */
-/*  MAIN PAGE                                                          */
-/* ================================================================== */
+const BEYOND = [
+  { v: "60+", l: "site issues found, tested and fixed" },
+  { v: "5", l: "weekly BAU checks that stop revenue leaks" },
+  { v: "80+", l: "extra hours given this year" },
+  { v: "1.5x", l: "faster on every repeat task" },
+];
+
+const PRINCIPLES = [
+  { h: "Prioritise by revenue, not by noise", p: "Effort goes where the commercial impact is. I order catalogues, navigation and homepage space by what actually earns, so the highest-value work happens first." },
+  { h: "Don't wait, find a way", p: "When the quoted fix is weeks away, I look for a way to do it myself, safely. That mindset avoided 15+ weeks of waiting this year." },
+  { h: "Build it to outlast me", p: "Every fix ships as a documented, repeatable process: a weekly check, a quarterly refresh or a reusable tool the team can run without me." },
+  { h: "Let the data make the case", p: "Every initiative starts with evidence and ends with measured results, so decisions rest on what the numbers show." },
+];
 
 const SECTIONS = [
   {
     id: "ia",
     company: "Independence Australia",
-    role: "E-commerce Specialist · Current role",
-    blurb: "National NDIS-registered retailer of healthcare and independent-living products — 10,000+ SKUs on Magento 2. I run end-to-end store operations: product listings, categories, pricing, merchandising, campaigns and landing pages, all aimed at conversion and growth. Underpinning it, I use analytics (GA4, Search Console, Merchant Center) to find where the site loses visibility, customers or revenue — then close those gaps with automation, CRO and cross-team delivery.",
+    role: "eCommerce Specialist · Current role · 2026",
+    blurb: "National NDIS-registered retailer of healthcare and independent-living products, with 10,000+ SKUs on Adobe Commerce (Magento 2). I run end-to-end store operations: listings, categories, merchandising, promotions and landing pages. Everything below sits on top of that core role: in each case I spotted the gap, planned the fix, did the work (often without developer time) and measured the result.",
     projects: IA_PROJECTS,
   },
   {
     id: "ch",
     company: "Converse & Hurley",
-    role: "E-commerce Coordinator · Previous role",
-    blurb: "Global footwear and apparel brands (Converse, Hurley) with fast seasonal cycles and high-profile limited-edition drops. I ran end-to-end product data, on-site merchandising, content and seasonal campaigns, plus UAT and developer coordination via JIRA — then rebuilt eleven of the most repetitive processes (enrichment, content, merchandising, reporting) into automated workflows the team still runs today.",
+    role: "eCommerce Coordinator · Previous role",
+    blurb: "Global footwear and apparel brands with fast seasonal cycles and high-profile limited-edition drops. I ran product data, onsite merchandising, content and seasonal campaigns, plus UAT and developer coordination via JIRA, then rebuilt eleven of the most repetitive processes into automated workflows the team still runs today.",
     projects: CH_PROJECTS,
   },
 ];
@@ -499,28 +736,46 @@ function Portfolio() {
       <style>{css}</style>
 
       <header className="hdr">
-        <div className="eyebrow">Ishan Patel · E-commerce Specialist · Melbourne</div>
+        <div className="eyebrow">Ishan Patel · eCommerce Specialist · Melbourne</div>
         <h1>
-          I find the manual, revenue-leaking parts of an online store —{" "}
+          I find the gaps where an online store loses customers,{" "}
           <span className="hl">and fix them at scale</span>
         </h1>
         <p className="lede">
-          Twenty self-initiated projects across two e-commerce businesses — a 10,000+ SKU
-          healthcare retailer and a global apparel brand. Nobody assigned these: each one
-          was spotted, scoped, delivered and documented for the team, with the before, the
-          after and the numbers. Two include live working models you can try.
+          {allProjects.length} projects across two eCommerce businesses: a 10,000+ SKU
+          healthcare retailer and a global apparel brand. Each one was spotted, planned, delivered
+          and measured, with the before, the after and the results. Two include live working
+          models you can try.
         </p>
         <div className="chips">
-          <span className="chip"><strong>20</strong> self-initiated projects</span>
+          <span className="chip"><strong>{allProjects.length}</strong> projects</span>
+          <span className="chip"><strong>+35%</strong> March revenue YoY</span>
+          <span className="chip"><strong>3.3x</strong> Shop by Category revenue</span>
           <span className="chip"><strong>10,453</strong> SKUs optimised in one run</span>
-          <span className="chip"><strong>8 wks → 4 wks</strong> vs quoted delivery</span>
-          <span className="chip"><strong>70%+</strong> enrichment time saved</span>
           <span className="chip"><strong>2</strong> live demos</span>
         </div>
       </header>
 
+      <section className="impact" aria-label="2026 impact">
+        <div className="secLabel">2026 impact at a glance</div>
+        <div className="impactGrid">
+          {IMPACT.map((s, i) => (
+            <div key={i} className="impactCard">
+              <div className="impactVal">{s.v}</div>
+              <div className="impactLbl">{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <div className="beyond">
+          <span className="beyondLabel">Beyond the role</span>
+          {BEYOND.map((b, i) => (
+            <span key={i} className="beyondItem"><strong>{b.v}</strong> {b.l}</span>
+          ))}
+        </div>
+      </section>
+
       <section className="principles">
-        <div className="prinLabel">How I work</div>
+        <div className="secLabel">How I work</div>
         <div className="prinGrid">
           {PRINCIPLES.map((pr, i) => (
             <div key={i} className="prinItem">
@@ -551,10 +806,11 @@ function Portfolio() {
             </div>
             <div className="grid">
               {shown.map((p) => (
-                <button key={p.id} className="card" onClick={() => setOpenId(p.id)}>
+                <button key={p.id} className={"card" + (p.flagship ? " flagship" : "")} onClick={() => setOpenId(p.id)}>
                   <div className="cardTop">
                     <span className="cardTag">{p.tag}</span>
                     <span className="cardBadges">
+                      {p.flagship && <span className="impactBadge">▲ Measured impact</span>}
                       {p.status === "in-progress" && <span className="wipBadge">◐ In progress</span>}
                       {p.demo && <span className="liveBadge">● Live demo</span>}
                     </span>
@@ -578,8 +834,19 @@ function Portfolio() {
             <h2 className="modalTitle">{open.title}</h2>
             <div className="modalMetric mono">{open.metric}{open.status === "in-progress" && <span className="wipInline"> · In progress</span>}</div>
 
-            <div className="modalSection"><h3>Old process</h3><p>{open.old}</p></div>
-            <div className="modalSection"><h3>New process</h3><p>{open.neu}</p></div>
+            {open.stats && (
+              <div className="statGrid">
+                {open.stats.map((s, i) => (
+                  <div key={i} className="statCard">
+                    <div className="statVal">{s.v}</div>
+                    <div className="statLbl">{s.l}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="modalSection"><h3>The problem</h3><p>{open.old}</p></div>
+            <div className="modalSection"><h3>What I did</h3><p>{open.neu}</p></div>
             {open.table && (
               <div className="modalSection">
                 <table className="pTable">
@@ -595,7 +862,7 @@ function Portfolio() {
               </div>
             )}
             <div className="modalSection">
-              <h3>Outcome</h3>
+              <h3>Results</h3>
               <ul className="outcomeList">{open.outcome.map((o, i) => <li key={i}>{o}</li>)}</ul>
             </div>
 
@@ -615,8 +882,9 @@ function Portfolio() {
           </div>
         </div>
         <div className="footNote">
-          Live demos re-implement production logic with public or sample data. Commercial
-          figures, internal system details and colleague names are withheld throughout.
+          Results are measured in GA4 and site analytics against the period before each change, for the
+          B2C online store. Dollar figures, internal system details and colleague names are withheld.
+          Live demos re-implement production logic with sample data.
         </div>
       </footer>
     </div>
@@ -685,6 +953,7 @@ const css = `
 
 /* principles band */
 .principles { margin-bottom: 32px; padding: 22px 0 4px; border-top: 1px solid var(--line); }
+.principles .secLabel { margin-bottom: 16px; }
 .prinLabel {
   font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
   text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 16px;
@@ -843,6 +1112,30 @@ const css = `
 .contactLinks a:hover { text-decoration: underline; }
 .contactSep { color: var(--line); }
 .footNote { font-size: 12.5px; color: var(--muted); line-height: 1.5; max-width: 640px; }
+
+/* impact band */
+.secLabel {
+  font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+  text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 16px;
+}
+.impact { margin-bottom: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+.impactGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.impactCard { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; }
+.impactVal { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 6px; }
+.impactLbl { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.beyond { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; padding: 12px 16px; background: var(--metric-bg); border-radius: 10px; font-size: 13px; color: var(--muted); }
+.beyondLabel { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); font-weight: 600; }
+.beyondItem strong { color: var(--ink); font-weight: 700; }
+
+/* flagship cards */
+.card.flagship { border-color: #C9D4F2; box-shadow: inset 3px 0 0 var(--accent); }
+.impactBadge { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--accent); font-weight: 600; }
+
+/* modal stat grid */
+.statGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.statCard { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
+.statVal { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.statLbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
 @media (max-width: 560px) {
   .page { padding: 32px 14px 48px; }

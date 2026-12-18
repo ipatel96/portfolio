@@ -673,6 +673,310 @@ const CH_PROJECTS = [
     outcome: ["Cut the manual merchandising workload by 65%", "Prioritises by revenue and stock together, surfacing lines that both sell and are in stock", "Consistent sorting by gender, type and collection applied the same way across every category", "Team shifts from arranging products by hand to reviewing and refining a ready-made layout"],
   },
 ];
+/* ================================================================== */
+/*  BEFORE / AFTER VISUALS (Independence Australia projects)           */
+/* ================================================================== */
+
+function BA({ before, after, beforeNote, afterNote }) {
+  return (
+    <div className="vzBA">
+      <div className="vzPane">
+        <div className="vzPaneHead before">Before</div>
+        <div className="vzPaneBody">{before}</div>
+        {beforeNote && <div className="vzNote">{beforeNote}</div>}
+      </div>
+      <div className="vzArrow" aria-hidden="true">→</div>
+      <div className="vzPane">
+        <div className="vzPaneHead after">After</div>
+        <div className="vzPaneBody">{after}</div>
+        {afterNote && <div className="vzNote">{afterNote}</div>}
+      </div>
+    </div>
+  );
+}
+
+function Lift({ title, rows, max }) {
+  const m = max || Math.max(...rows.map((r) => Math.abs(r.v)));
+  return (
+    <div className="vzChart">
+      {title && <div className="vzChartTitle">{title}</div>}
+      {rows.map((r, i) => (
+        <div key={i} className="vzLiftRow">
+          <span className="vzLiftLbl">{r.l}</span>
+          <span className="vzLiftTrack"><span className={"vzLiftFill" + (r.good === false ? " bad" : "")} style={{ width: `${(Math.abs(r.v) / m) * 100}%` }} /></span>
+          <span className="vzLiftVal">{r.t || (r.v > 0 ? "+" : "") + r.v + "%"}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Pairs({ title, rows, unit, lowerBetter, max }) {
+  const m = max || Math.max(...rows.flatMap((r) => [r.a, r.b]));
+  return (
+    <div className="vzChart">
+      {title && <div className="vzChartTitle">{title}</div>}
+      <div className="vzLegend"><span className="sw old" /> Before <span className="sw new" /> After {lowerBetter && <em>· lower is better</em>}</div>
+      {rows.map((r, i) => (
+        <div key={i} className="vzPairRow">
+          <span className="vzLiftLbl">{r.l}</span>
+          <span className="vzPairBars">
+            <span className="vzPairBar old" style={{ width: `${(r.a / m) * 100}%` }}><b>{r.ta || r.a + unit}</b></span>
+            <span className="vzPairBar new" style={{ width: `${(r.b / m) * 100}%` }}><b>{r.tb || r.b + unit}</b></span>
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Flow({ steps }) {
+  return (
+    <div className="vzFlow">
+      {steps.map((s, i) => (
+        <React.Fragment key={i}>
+          <div className={"vzStep" + (s.hl ? " hl" : "")}>
+            <div className="vzStepTop">{s.t}</div>
+            {s.d && <div className="vzStepSub">{s.d}</div>}
+          </div>
+          {i < steps.length - 1 && <span className="vzFlowArrow" aria-hidden="true">→</span>}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+function Funnel({ rows }) {
+  const m = rows[0].v;
+  return (
+    <div className="vzChart">
+      {rows.map((r, i) => (
+        <div key={i} className="vzFunRow">
+          <span className="vzFunBar" style={{ width: `${Math.max((r.v / m) * 100, 18)}%` }}>{r.v.toLocaleString()}</span>
+          <span className="vzFunLbl">{r.l}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* tiny wireframe atoms */
+const Bar = ({ w = "100%", h = 8, c = "" }) => <span className={"wfBar " + c} style={{ width: w, height: h }} />;
+const Img = ({ h = 34, c = "" , children }) => <span className={"wfImg " + c} style={{ height: h }}>{children}</span>;
+
+function Tiles({ names, curated }) {
+  return (
+    <div className="wfTiles">
+      {names.map((n, i) => (
+        <div key={i} className={"wfTile" + (curated ? " curated" : "")}>
+          <Img h={30} c={curated ? "warm" : ""} />
+          <span className="wfTileName">{n}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PLP({ pills, promoTile }) {
+  return (
+    <div className="wfPage">
+      <Bar w="55%" h={10} c="dark" />
+      <Bar w="85%" h={5} />
+      {pills ? (
+        <div className="wfPills">
+          <span className="wfPill sale">Sale ●</span>
+          <span className="wfPill">Personal Grooming</span>
+          <span className="wfPill">Urology</span>
+          <span className="wfPill">Bowel Care</span>
+        </div>
+      ) : <div className="wfPills empty">no way to jump to related categories</div>}
+      <div className="wfGrid">
+        {[0, 1, 2, 3, 4, 5].map((i) =>
+          promoTile && i === 2 ? (
+            <div key={i} className="wfCard promo"><span>20% off</span><small>Promo tile</small></div>
+          ) : (
+            <div key={i} className="wfCard"><Img h={22} /><Bar w="80%" h={4} /><Bar w="40%" h={4} c="accent" /></div>
+          )
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ProjectVisual({ id }) {
+  switch (id) {
+    case "ia-sbc":
+      return (
+        <>
+          <BA
+            before={<Tiles names={["Continence Aids", "Daily Living", "Medical Aids", "Nutrition", "Skin Care", "Urology", "Wound Care", "Other"]} />}
+            beforeNote="Copied the mega menu: same names, 2,500+ products behind a single tile, low on the page"
+            after={<Tiles curated names={["Continence confidence, every day", "Find the right catheter solution", "Trusted wound care essentials", "Nutrition support made simple", "Tapes and bandages that stay secure", "Gentle cleansing for everyday care", "Gloves for everyday protection", "Dry skin and barrier protection"]} />}
+            afterNote="Descriptive names, new imagery, ~50 to 60 curated best sellers per tile, moved higher on the page"
+          />
+          <Pairs title="Click conversion (desktop, 53 days each)" unit="%" rows={[{ l: "Average tile", a: 19.8, b: 27.8 }, { l: "Weakest zone", a: 8.0, b: 19.0 }]} />
+          <Lift title="Revenue growth by tile after the rebuild" max={4.5} rows={[{ l: "Whole section", v: 3.3, t: "3.3x" }, { l: "Continence", v: 4.5, t: "4.5x" }, { l: "Nutrition", v: 4.5, t: "4.5x" }, { l: "Wound Care", v: 4.2, t: "4.2x" }, { l: "Skin Care", v: 3.7, t: "3.7x" }]} />
+        </>
+      );
+    case "ia-topselling":
+      return (
+        <>
+          <BA
+            before={<div className="wfPage"><Bar w="40%" h={9} c="dark" /><div className="wfRow">{[0, 1, 2, 3, 4].map((i) => <div key={i} className="wfCard stale"><Img h={22} /><Bar w="70%" h={4} /></div>)}</div><div className="wfStamp">Same products since launch</div></div>}
+            after={<div className="wfPage"><Bar w="40%" h={9} c="dark" /><div className="wfRow">{["Q3", "Q3", "Q4", "Q4", "Q4"].map((q, i) => <div key={i} className="wfCard"><Img h={22} c="warm" /><Bar w="70%" h={4} /><span className="wfQ">{q}</span></div>)}</div><div className="wfStamp good">Refreshed every quarter by performance</div></div>}
+          />
+          <Lift title="Q4 refresh, first 31 days vs the period before" rows={[{ l: "Units sold", v: 35.4 }, { l: "Sales", v: 19.4 }, { l: "Buyers", v: 17.1 }, { l: "Orders", v: 15.7 }, { l: "Avg order value", v: 3.9 }]} />
+          <Lift title="Q3 refresh vs the period before" max={35.4} rows={[{ l: "Recommended", v: 8.2 }, { l: "Top Selling", v: 6.4 }]} />
+        </>
+      );
+    case "ia-pills":
+      return (
+        <>
+          <BA before={<PLP />} after={<PLP pills />} beforeNote="Category pages were a dead end" afterNote="One-tap pills to related categories, plus a Sale pill during promotions" />
+          <div className="vzChartTitle pad">From pill click to purchase, first 4 weeks</div>
+          <Funnel rows={[{ v: 5222, l: "items added to cart" }, { v: 2875, l: "pill clicks" }, { v: 2009, l: "sessions using a pill" }, { v: 494, l: "orders (24.6% of pill sessions)" }]} />
+        </>
+      );
+    case "ia-category-assign":
+      return (
+        <>
+          <BA
+            before={<div className="wfTree"><span className="node">L1 Continence Aids</span><span className="node miss">L2 missing</span><span className="node miss">L3 missing</span><span className="leaf bad">5,875 products: search only</span></div>}
+            after={<div className="wfTree"><span className="node">L1 Continence Aids</span><span className="node">L2 Pads &amp; Liners</span><span className="node">L3 Bladder Pads</span><span className="leaf good">Browsable in the right category</span></div>}
+          />
+          <Flow steps={[{ t: "Product list", d: "agreed with product team" }, { t: "AI first pass", d: "~80% accurate" }, { t: "Human check", d: "100% of results", hl: true }, { t: "1 bulk update", d: "with tech" }]} />
+          <Lift title="Sales on these products, 1 Sep to 10 Dec" rows={[{ l: "Units", v: 13.8 }, { l: "Orders", v: 11.5 }, { l: "Sales vs last year", v: 11.4 }, { l: "Buyers", v: 8.4 }, { l: "Sales vs prior 101 days", v: 6.0 }]} />
+        </>
+      );
+    case "ia-imagescrape":
+      return (
+        <>
+          <BA
+            before={<div className="wfShop"><div className="wfNoImg">No image</div><Bar w="80%" h={5} /><Bar w="40%" h={5} c="accent" /><span className="wfFlag bad">Disapproved by Google</span></div>}
+            after={<div className="wfShop"><Img h={64} c="warm" /><Bar w="80%" h={5} /><Bar w="40%" h={5} c="accent" /><span className="wfFlag good">Live in Google Shopping</span></div>}
+          />
+          <Pairs title="Time to fix 265 products" unit=" wks" rows={[{ l: "Quoted vs delivered", a: 8, b: 1, ta: "7 to 8 wks quoted", tb: "1 wk" }]} />
+          <Lift title="Results on recovered products" max={104} rows={[{ l: "Sales vs last year", v: 104 }, { l: "Buyers", v: 80 }, { l: "Orders", v: 74 }, { l: "Sales vs period before", v: 57.8 }]} />
+        </>
+      );
+    case "ia-merch-march":
+      return (
+        <>
+          <Flow steps={[{ t: "1,457 SKUs", d: "merchandised across every category" }, { t: "8,000+", d: "meta descriptions bulk uploaded" }, { t: "March", d: "record month", hl: true }]} />
+          <Pairs title="March 2026 revenue, indexed (comparison month = 100)" unit="" max={135} rows={[{ l: "vs March 2025", a: 100, b: 135 }, { l: "vs February 2026", a: 100, b: 122 }]} />
+        </>
+      );
+    case "ia-search":
+      return (
+        <>
+          <BA
+            before={<div className="wfSearch"><div className="wfBox">cateter <span>⌕</span></div><div className="wfEmpty">0 results found</div><div className="wfMuted">Customer leaves</div></div>}
+            after={<div className="wfSearch"><div className="wfBox">cateter <span>⌕</span></div><div className="wfHint">Showing results for <b>catheter</b></div><div className="wfRow">{[0, 1, 2].map((i) => <div key={i} className="wfCard"><Img h={20} c="warm" /><Bar w="70%" h={4} /></div>)}</div></div>}
+            afterNote="Synonyms, redirects and curated best sellers for top terms"
+          />
+          <Pairs title="Bounce rate by search term" unit="%" lowerBetter rows={[{ l: "sorbact", a: 12.99, b: 4.72 }, { l: "catheter", a: 5.66, b: 3.93 }, { l: "molicare", a: 3.95, b: 3.07 }, { l: "bed pads", a: 3.52, b: 1.45 }, { l: "gloves", a: 3.42, b: 2.61 }, { l: "wipes", a: 2.91, b: 2.50 }, { l: "Top 8 terms", a: 4.52, b: 3.19 }]} />
+          <div className="vzChips">
+            <span className="vzChipLbl">5 weekly checks</span>
+            {["Replacement products", "404 pages", "Out-of-stock", "Zero-result searches", "Top-search merchandising"].map((c) => <span key={c} className="vzChip">{c}</span>)}
+          </div>
+        </>
+      );
+    case "ia-promo":
+      return (
+        <>
+          <Flow steps={[{ t: "Setup", d: "record per promo" }, { t: "Go-live", d: "15 checks", hl: true }, { t: "Live", d: "weekend launches checked" }, { t: "Take-down", d: "10 checks", hl: true }]} />
+          <div className="vzCols">
+            <div className="vzList"><div className="vzListHead">Go-live checklist (sample)</div>{["Promo landing page", "Banners and rule labels", "Copy on every page", "Homepage content tile", "Rotating banner", "Offers menu subcategory", "Markdown price review", "T&Cs"].map((x) => <div key={x} className="vzTick">✓ {x}</div>)}</div>
+            <div className="vzList"><div className="vzListHead">Take-down checklist (sample)</div>{["Overlays", "Pages", "Price rules", "All scheduling", "Homepage banner", "Content tile", "Top rotating banner", "Offers category products"].map((x) => <div key={x} className="vzTick">✓ {x}</div>)}</div>
+          </div>
+        </>
+      );
+    case "ia-promo-toolkit":
+      return (
+        <div className="vzCols">
+          <div className="wfPage tall">
+            <div className="wfTopbar">Free delivery · Save up to 30% on Cost Savers <span className="wfNum">1</span></div>
+            <div className="wfMenu"><span>Continence</span><span>Wound Care</span><span>Nutrition</span><span className="offers">Offers <span className="wfNum">2</span></span></div>
+            <div className="wfRow two"><div className="wfCard promo"><span>Cost Saver</span></div><div className="wfCard"><Img h={26} c="warm" /></div><span className="wfNum abs">3</span></div>
+            <div className="wfGrid">{[0, 1, 2].map((i) => i === 1 ? <div key={i} className="wfCard promo"><span>20% off</span><span className="wfNum">4</span></div> : <div key={i} className="wfCard"><Img h={20} /><Bar w="70%" h={4} /></div>)}</div>
+            <div className="wfCart"><b>Cart</b><div className="wfRow">{[0, 1, 2].map((i) => <div key={i} className="wfCard"><Img h={16} c="warm" /></div>)}</div><span className="wfNum abs">5</span></div>
+          </div>
+          <div className="vzList">
+            <div className="vzListHead">Where customers now see offers</div>
+            <div className="vzKey"><span className="wfNum">1</span> Top rotating bar on every page</div>
+            <div className="vzKey"><span className="wfNum">2</span> Offers tab in the main menu: 602 sessions</div>
+            <div className="vzKey"><span className="wfNum">3</span> Side-by-side homepage content tiles</div>
+            <div className="vzKey"><span className="wfNum">4</span> Promo tiles inside 17 category grids</div>
+            <div className="vzKey"><span className="wfNum">5</span> Cart promo block: 62% of interactions added to cart</div>
+          </div>
+        </div>
+      );
+    case "ia-brandlogo":
+      return (
+        <>
+          <BA
+            before={<div className="wfBrand"><div className="wfLogo empty">?</div><Bar w="50%" h={8} c="dark" /><div className="wfRow">{[0, 1, 2].map((i) => <div key={i} className="wfCard"><Img h={18} /></div>)}</div></div>}
+            after={<div className="wfBrand"><div className="wfLogo">BRAND</div><Bar w="50%" h={8} c="dark" /><div className="wfRow">{[0, 1, 2].map((i) => <div key={i} className="wfCard"><Img h={18} c="warm" /></div>)}</div></div>}
+            beforeNote="No logo: brand pages looked generic"
+            afterNote="Logo on 330+ brand pages"
+          />
+          <div className="vzChartTitle pad">How the tool tidies each logo</div>
+          <Flow steps={[{ t: "Find", d: "official source first" }, { t: "Detect background", d: "from the corners" }, { t: "Trim", d: "remove empty space" }, { t: "Even margin", d: "same on every logo", hl: true }]} />
+        </>
+      );
+    case "ia-metatitle":
+      return (
+        <BA
+          before={<div className="wfSerp"><div className="u">store.independenceaustralia.com</div><div className="t">Buy Cutimed Sorbact Antimicrobial Gel Dressing Sterile 10 X 10 CM Box...</div><div className="m bad">Over 60 characters, cut off by Google</div></div>}
+          after={<div className="wfSerp"><div className="u">store.independenceaustralia.com</div><div className="t">Cutimed Sorbact Gel Dressing 10cm x 10cm Box of 5 | Independence Australia</div><div className="m good">Size and pack count always kept</div></div>}
+        />
+      );
+    case "ia-sitehealth":
+      return (
+        <div className="vzCols">
+          <div className="vzList"><div className="vzListHead">5 real-time GA4 anomaly alerts</div>{["Daily users", "Daily views", "Daily events", "Daily key events", "Daily revenue"].map((x) => <div key={x} className="vzTick alert">● {x}</div>)}</div>
+          <Flow steps={[{ t: "Test the site" }, { t: "Raise ticket" }, { t: "Test the fix myself" }, { t: "60+ fixed", hl: true }]} />
+        </div>
+      );
+    case "ia-price":
+      return (
+        <div className="wfTable">
+          <div className="hd"><span>Product</span><span>Cheapest</span><span>2nd</span><span>3rd</span><span>Our price vs market</span></div>
+          {[["Product A", "Retailer 1", "Retailer 2", "Retailer 3", "12% above", "bad"], ["Product B", "Retailer 4", "Retailer 1", "Retailer 5", "In line", "mid"], ["Product C", "Retailer 2", "Retailer 6", "Retailer 3", "5% below", "good"]].map((r, i) => (
+            <div key={i} className="rw"><span>{r[0]}</span><span className="lnk">{r[1]}</span><span className="lnk">{r[2]}</span><span className="lnk">{r[3]}</span><span className={"tier " + r[5]}>{r[4]}</span></div>
+          ))}
+          <div className="vzNote">Illustrative layout of the Excel report: every price links to its source, and each row is colour-coded by risk.</div>
+        </div>
+      );
+    case "ia-yotpo":
+      return <Funnel rows={[{ v: 1300, l: "customer reviews scanned" }, { v: 57, l: "genuine listing problems flagged" }]} />;
+    case "ia-category-reorder":
+      return (
+        <BA
+          before={<div className="wfMenuV">{[["1", "#1"], ["2", "#4"], ["3", "#5"], ["4", "#6"], ["5", "#7"], ["6", "#2"], ["7", "#3"], ["8", "Other"]].map(([p, r]) => <div key={p} className={"mi" + (r === "#2" || r === "#3" ? " hot" : "") + (r === "Other" ? " vague" : "")}><span>Position {p}</span><b>{r === "Other" ? "\"Other\"" : (r === "#2" || r === "#3") ? "Revenue " + r : "Category"}</b></div>)}</div>}
+          after={<div className="wfMenuV">{[["1", "#1"], ["2", "#2"], ["3", "#3"], ["4", "#4"], ["5", "#5"], ["6", "#6"], ["7", "#7"], ["8", "Personal Care & Hygiene"]].map(([p, r]) => <div key={p} className={"mi" + (p === "2" || p === "3" ? " hot" : "")}><span>Position {p}</span><b>{!r.startsWith("#") ? r : (p === "2" || p === "3") ? "Revenue " + r : "Category"}</b></div>)}</div>}
+          beforeNote="2nd and 3rd biggest earners buried at positions 6 and 7"
+          afterNote="Ordered by revenue at every level; vague label renamed"
+        />
+      );
+    case "ia-imageenhance":
+      return (
+        <div className="vzCols">
+          <div className="vzTiers">
+            <div className="tier t1">Top products<small>full enhanced sets + lifestyle images</small></div>
+            <div className="tier t2">Mid catalogue<small>clean standard pack shots</small></div>
+            <div className="tier t3">Long tail<small>automated cleanup</small></div>
+          </div>
+          <Flow steps={[{ t: "Source" }, { t: "Enhance" }, { t: "Verify", hl: true }, { t: "Publish" }]} />
+        </div>
+      );
+    default:
+      return null;
+  }
+}
+
+
+const VISUAL_IDS = ["ia-sbc", "ia-topselling", "ia-pills", "ia-category-assign", "ia-imagescrape", "ia-merch-march", "ia-search", "ia-promo", "ia-promo-toolkit", "ia-brandlogo", "ia-metatitle", "ia-sitehealth", "ia-price", "ia-yotpo", "ia-category-reorder", "ia-imageenhance"];
 
 const TAGS = ["All", "Merchandising", "SEO", "Promotions", "Automation", "Content", "Data & reporting", "Process design"];
 
@@ -744,8 +1048,8 @@ function Portfolio() {
         <p className="lede">
           {allProjects.length} projects across two eCommerce businesses: a 10,000+ SKU
           healthcare retailer and a global apparel brand. Each one was spotted, planned, delivered
-          and measured, with the before, the after and the results. Two include live working
-          models you can try.
+          and measured, with the before, the after and the results. Most include a before-and-after visual,
+          and two include live working models you can try.
         </p>
         <div className="chips">
           <span className="chip"><strong>{allProjects.length}</strong> projects</span>
@@ -811,6 +1115,7 @@ function Portfolio() {
                     <span className="cardTag">{p.tag}</span>
                     <span className="cardBadges">
                       {p.flagship && <span className="impactBadge">▲ Measured impact</span>}
+                      {!p.flagship && VISUAL_IDS.includes(p.id) && <span className="visBadge">◧ Visual</span>}
                       {p.status === "in-progress" && <span className="wipBadge">◐ In progress</span>}
                       {p.demo && <span className="liveBadge">● Live demo</span>}
                     </span>
@@ -842,6 +1147,13 @@ function Portfolio() {
                     <div className="statLbl">{s.l}</div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {VISUAL_IDS.includes(open.id) && (
+              <div className="modalSection visual">
+                <h3>See the change</h3>
+                <ProjectVisual id={open.id} />
               </div>
             )}
 
@@ -1136,6 +1448,142 @@ const css = `
 .statCard { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
 .statVal { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--accent); line-height: 1.1; }
 .statLbl { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+/* ---------- visuals ---------- */
+.modalSection.visual { background: #F7F9F6; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.visBadge { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.vzBA { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; margin-bottom: 14px; }
+.vzPane { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.vzPaneHead { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; padding: 6px 10px; font-weight: 600; }
+.vzPaneHead.before { background: #F4E7E5; color: var(--bad); }
+.vzPaneHead.after { background: #E3F1E9; color: var(--good); }
+.vzPaneBody { padding: 10px; flex: 1; }
+.vzNote { font-size: 12px; color: var(--muted); padding: 0 10px 10px; line-height: 1.45; }
+.vzArrow { align-self: center; font-size: 22px; color: var(--accent); font-weight: 700; }
+.vzChart { margin: 12px 0 4px; }
+.vzChartTitle { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.vzChartTitle.pad { margin-top: 12px; }
+.vzLiftRow, .vzPairRow { display: grid; grid-template-columns: 150px 1fr 60px; gap: 10px; align-items: center; margin-bottom: 6px; font-size: 12.5px; }
+.vzPairRow { grid-template-columns: 150px 1fr; }
+.vzLiftLbl { color: var(--muted); }
+.vzLiftTrack { background: #E9EDE7; border-radius: 999px; height: 12px; overflow: hidden; }
+.vzLiftFill { display: block; height: 100%; background: var(--good); border-radius: 999px; }
+.vzLiftFill.bad { background: var(--bad); }
+.vzLiftVal { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: var(--good); text-align: right; }
+.vzLegend { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.vzLegend .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.vzLegend .sw.old, .vzPairBar.old { background: #C9CFC8; }
+.vzLegend .sw.new, .vzPairBar.new { background: var(--accent); }
+.vzLegend em { font-style: normal; margin-left: 4px; }
+.vzPairBars { display: flex; flex-direction: column; gap: 3px; }
+.vzPairBar { display: block; height: 16px; border-radius: 4px; min-width: 44px; position: relative; }
+.vzPairBar b { position: absolute; right: 6px; top: 0; line-height: 16px; font-size: 10.5px; font-family: 'JetBrains Mono', monospace; color: #fff; }
+.vzPairBar.old b { color: var(--ink); }
+.vzFlow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0; }
+.vzStep { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 96px; }
+.vzStep.hl { border-color: var(--accent); background: var(--accent-soft); }
+.vzStepTop { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; }
+.vzStepSub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.vzFlowArrow { color: var(--accent); font-weight: 700; }
+.vzFunRow { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.vzFunBar { background: var(--accent); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; padding: 5px 8px; border-radius: 6px; }
+.vzFunLbl { font-size: 12.5px; color: var(--muted); }
+.vzChips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; }
+.vzChipLbl { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink); font-weight: 600; margin-right: 4px; }
+.vzChip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 12px; }
+.vzCols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
+.vzList { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.vzListHead { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.vzTick { font-size: 12.5px; color: var(--ink); padding: 3px 0; border-bottom: 1px dashed var(--line); }
+.vzTick:last-child { border-bottom: none; }
+.vzTick.alert { color: var(--ink); }
+.vzKey { display: flex; gap: 8px; align-items: center; font-size: 12.5px; padding: 4px 0; }
+.vzTiers .tier { color: #fff; border-radius: 8px; padding: 8px 12px; margin: 0 auto 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; text-align: center; }
+.vzTiers .tier small { display: block; font-family: 'Instrument Sans', sans-serif; font-weight: 400; font-size: 11.5px; opacity: 0.9; }
+.vzTiers .t1 { width: 60%; background: var(--accent); }
+.vzTiers .t2 { width: 80%; background: #4D6FD0; }
+.vzTiers .t3 { width: 100%; background: #8FA5E0; }
+
+.vzCols .vzFlow { flex-direction: column; align-items: stretch; margin: 0; }
+.vzCols .vzFlowArrow { transform: rotate(90deg); align-self: center; line-height: 1; }
+.vzPairBar.old { min-width: 120px; }
+
+/* wireframe atoms */
+.wfBar { display: block; background: #DDE2DC; border-radius: 3px; margin: 3px 0; }
+.wfBar.dark { background: #9AA5A0; }
+.wfBar.accent { background: #F0B49F; }
+.wfImg { display: flex; align-items: center; justify-content: center; background: #E6EAE5; border-radius: 5px; width: 100%; font-size: 10px; color: var(--muted); }
+.wfImg.warm { background: linear-gradient(135deg, #F7C9B9, #F3A6C0); }
+.wfTiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.wfTile { border: 1px solid var(--line); border-radius: 6px; padding: 4px; background: #fff; }
+.wfTile.curated { border-color: #F0B49F; }
+.wfTileName { display: block; font-size: 9.5px; line-height: 1.25; margin-top: 3px; color: var(--ink); }
+.wfPage { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px; position: relative; }
+.wfPills { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+.wfPills.empty { font-size: 10.5px; color: var(--bad); font-style: italic; }
+.wfPill { font-size: 9.5px; border: 1px solid #F0B49F; border-radius: 999px; padding: 2px 7px; background: #FFF6F2; }
+.wfPill.sale { background: #E8566C; color: #fff; border-color: #E8566C; }
+.wfGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
+.wfRow { display: grid; grid-template-columns: repeat(auto-fit, minmax(30px, 1fr)); gap: 5px; margin-top: 6px; position: relative; }
+.wfRow.two { grid-template-columns: 1fr 1fr; }
+.wfCard { border: 1px solid var(--line); border-radius: 5px; padding: 4px; background: #fff; position: relative; }
+.wfCard.stale { opacity: 0.55; }
+.wfCard.promo { background: linear-gradient(135deg, #FDE3EA, #FFE9DC); border-color: #F0B49F; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 11px; color: #C2405A; }
+.wfCard.promo small { font-family: 'Instrument Sans', sans-serif; font-weight: 400; font-size: 9px; color: var(--muted); }
+.wfQ { position: absolute; top: 2px; right: 2px; font-size: 8.5px; background: var(--accent); color: #fff; border-radius: 3px; padding: 0 3px; }
+.wfStamp { margin-top: 8px; font-size: 10.5px; color: var(--bad); font-weight: 600; }
+.wfStamp.good { color: var(--good); }
+.wfTree { display: flex; flex-direction: column; gap: 5px; }
+.wfTree .node { font-size: 11.5px; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; background: #fff; }
+.wfTree .node:nth-child(2) { margin-left: 12px; } .wfTree .node:nth-child(3) { margin-left: 24px; }
+.wfTree .node.miss { border-style: dashed; color: var(--bad); background: #FBF2F1; }
+.wfTree .leaf { margin-left: 36px; font-size: 11.5px; font-weight: 600; }
+.wfTree .leaf.bad { color: var(--bad); } .wfTree .leaf.good { color: var(--good); }
+.wfShop { max-width: 150px; margin: 0 auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: #fff; }
+.wfNoImg { height: 64px; border: 1.5px dashed #D9A5A0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--bad); }
+.wfFlag { display: block; margin-top: 6px; font-size: 10.5px; font-weight: 700; border-radius: 4px; padding: 3px 6px; text-align: center; }
+.wfFlag.bad { background: #FBE4E1; color: var(--bad); } .wfFlag.good { background: #E3F1E9; color: var(--good); }
+.wfSearch .wfBox { border: 1.5px solid #9AA5A0; border-radius: 999px; padding: 5px 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; display: flex; justify-content: space-between; background: #fff; }
+.wfEmpty { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--bad); text-align: center; }
+.wfMuted { font-size: 11px; color: var(--muted); text-align: center; margin-top: 4px; }
+.wfHint { font-size: 11.5px; margin-top: 8px; color: var(--muted); }
+.wfHint b { color: var(--good); }
+.wfTopbar { background: var(--ink); color: #fff; font-size: 9.5px; padding: 4px 6px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; }
+.wfMenu { display: flex; gap: 8px; font-size: 10px; padding: 6px 2px; border-bottom: 1px solid var(--line); color: var(--muted); align-items: center; }
+.wfMenu .offers { color: #E8566C; font-weight: 700; display: flex; gap: 4px; align-items: center; }
+.wfCart { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; font-size: 10.5px; position: relative; }
+.wfNum { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 700; align-items: center; justify-content: center; flex: none; font-family: 'JetBrains Mono', monospace; }
+.wfNum.abs { position: absolute; right: -6px; top: -6px; }
+.wfBrand { text-align: left; }
+.wfLogo { width: 70px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; background: #fff; border: 1px solid var(--line); color: var(--accent); margin-bottom: 6px; }
+.wfLogo.empty { border-style: dashed; color: var(--bad); }
+.wfSerp { font-family: Arial, sans-serif; }
+.wfSerp .u { font-size: 11px; color: var(--serp-url); }
+.wfSerp .t { font-size: 14px; color: var(--serp-blue); line-height: 1.3; margin: 2px 0 6px; }
+.wfSerp .m { font-size: 11px; font-weight: 700; }
+.wfSerp .m.bad { color: var(--bad); } .wfSerp .m.good { color: var(--good); }
+.wfTable { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font-size: 12px; }
+.wfTable .hd, .wfTable .rw { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr 1.3fr; gap: 6px; padding: 7px 10px; align-items: center; }
+.wfTable .hd { background: var(--metric-bg); font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.wfTable .rw { border-top: 1px solid var(--line); }
+.wfTable .lnk { color: var(--accent); text-decoration: underline; }
+.wfTable .tier { border-radius: 4px; padding: 2px 6px; font-weight: 700; text-align: center; }
+.wfTable .tier.bad { background: #FBE4E1; color: var(--bad); } .wfTable .tier.mid { background: #FBF0D8; color: var(--lock-ink); } .wfTable .tier.good { background: #E3F1E9; color: var(--good); }
+.wfTable .vzNote { padding: 8px 10px; }
+.wfMenuV { display: flex; flex-direction: column; gap: 3px; }
+.wfMenuV .mi { display: flex; justify-content: space-between; font-size: 11px; border: 1px solid var(--line); border-radius: 5px; padding: 3px 7px; background: #fff; }
+.wfMenuV .mi span { color: var(--muted); }
+.wfMenuV .mi.hot { border-color: var(--accent); background: var(--accent-soft); }
+.wfMenuV .mi.hot b { color: var(--accent); }
+.wfMenuV .mi.vague b { color: var(--bad); }
+
+@media (max-width: 640px) {
+  .vzBA { grid-template-columns: 1fr; }
+  .vzArrow { transform: rotate(90deg); justify-self: center; }
+  .vzLiftRow { grid-template-columns: 100px 1fr 54px; }
+  .vzPairRow { grid-template-columns: 100px 1fr; }
+  .wfTiles { grid-template-columns: repeat(2, 1fr); }
+}
 
 @media (max-width: 560px) {
   .page { padding: 32px 14px 48px; }

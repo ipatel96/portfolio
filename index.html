@@ -975,8 +975,201 @@ function ProjectVisual({ id }) {
   }
 }
 
+/* ================================================================== */
+/*  CONVERSE & HURLEY: stats + before/after visuals                    */
+/* ================================================================== */
 
-const VISUAL_IDS = ["ia-sbc", "ia-topselling", "ia-pills", "ia-category-assign", "ia-imagescrape", "ia-merch-march", "ia-search", "ia-promo", "ia-promo-toolkit", "ia-brandlogo", "ia-metatitle", "ia-sitehealth", "ia-price", "ia-yotpo", "ia-category-reorder", "ia-imageenhance"];
+const CH_STATS = {
+  "ch-enrichment": [
+    { v: "~72%", l: "time saved on Converse" },
+    { v: "~68%", l: "time saved on Hurley" },
+    { v: "350+", l: "products per season" },
+  ],
+  "ch-namegen": [
+    { v: "<1 min", l: "to name 100 products" },
+    { v: "~99%", l: "faster than by hand" },
+    { v: "100%", l: "names follow brand rules" },
+  ],
+  "ch-copyhtml": [
+    { v: "95%", l: "less time per year" },
+    { v: "2 hrs", l: "per year, down from 40" },
+    { v: "~350", l: "products per season" },
+  ],
+  "ch-haddad": [
+    { v: "0", l: "guessed product copy" },
+    { v: "100%", l: "official brand copy" },
+    { v: "1", l: "bulk upload per season" },
+  ],
+  "ch-soldout": [
+    { v: "1 hr", l: "saved every week" },
+    { v: "52 hrs", l: "saved per year" },
+    { v: "0", l: "one-by-one disabling" },
+  ],
+  "ch-swatch": [
+    { v: "Exact", l: "HEX colour from the product image" },
+    { v: "0", l: "eyeballed swatches" },
+  ],
+  "ch-video": [
+    { v: "~80%", l: "less monthly upload time" },
+    { v: "~360", l: "SKU video links in bulk" },
+    { v: "2 clicks", l: "to apply video settings" },
+  ],
+  "ch-poreceipt": [
+    { v: "97%", l: "faster per batch" },
+    { v: "<1 min", l: "for a 40-style batch" },
+    { v: "Auto", l: "correct month detected" },
+  ],
+  "ch-enabledlist": [
+    { v: "100%", l: "hands-off" },
+    { v: "Weekly", l: "list emailed on schedule" },
+  ],
+  "ch-criticalpath": [
+    { v: "100%", l: "seasonal style coverage" },
+    { v: "0", l: "missed-style issues since" },
+  ],
+  "ch-merch": [
+    { v: "65%", l: "less manual merchandising" },
+    { v: "5", l: "factors weighed at once" },
+    { v: "Seconds", l: "for the first pass, not hours" },
+  ],
+};
+CH_PROJECTS.forEach((p) => { if (CH_STATS[p.id]) p.stats = CH_STATS[p.id]; });
+
+function Sheet({ rows, cols, hl }) {
+  return (
+    <div className="wfSheet">
+      <div className="sh hd">{cols.map((c, i) => <span key={i}>{c}</span>)}</div>
+      {rows.map((r, i) => (
+        <div key={i} className={"sh" + (hl && hl[i] ? " " + hl[i] : "")}>{r.map((c, j) => <span key={j}>{c}</span>)}</div>
+      ))}
+    </div>
+  );
+}
+
+function Steps({ items, bad }) {
+  return (
+    <div className="wfSteps">
+      {items.map((s, i) => <div key={i} className={"st" + (bad ? " bad" : " good")}><span>{i + 1}</span>{s}</div>)}
+    </div>
+  );
+}
+
+function ChVisual({ id }) {
+  switch (id) {
+    case "ch-enrichment":
+      return (
+        <>
+          <BA
+            before={<Steps bad items={["Copy and paste data per product", "Hand-format HTML", "Fix errors found on site", "Repeat for every style"]} />}
+            after={<Steps items={["Export season data", "Auto-format HTML and prep data", "Review", "Bulk upload"]} />}
+          />
+          <Pairs title="Hours per seasonal batch" unit=" hrs" max={16} rows={[{ l: "Converse (200)", a: 15.5, b: 4, ta: "15 to 16 hrs", tb: "3.5 to 4.5" }, { l: "Hurley (100)", a: 9.5, b: 3, ta: "9 to 10 hrs", tb: "2.5 to 3.5" }]} />
+        </>
+      );
+    case "ch-namegen":
+      return (
+        <>
+          <BA
+            before={<div className="wfSearch"><div className="wfMuted left">Read description, then type the name</div><div className="wfBox">chuck taylor lift platfrm blk|</div><div className="wfEmpty small">Inconsistent and slow</div></div>}
+            after={<div><div className="wfAttrs">{["Brand: Converse", "Line: Chuck Taylor All Star", "Style: Lift Platform", "Material: Canvas", "Colour: Black"].map((a) => <span key={a}>{a}</span>)}</div><div className="wfRule">Brand rules + exceptions</div><div className="wfName">Chuck Taylor All Star Lift Platform Canvas Black</div></div>}
+            afterNote="Illustrative example of the naming template"
+          />
+          <Pairs title="Time to name 100 products" unit="" max={90} rows={[{ l: "100 names", a: 90, b: 1, ta: "~1.5 hrs", tb: "<1 min" }]} />
+        </>
+      );
+    case "ch-copyhtml":
+      return (
+        <>
+          <Flow steps={[{ t: "Global copy export", d: "whole season" }, { t: "Convert to HTML", d: "~30 min pre-processing", hl: true }, { t: "Merge into enrichment file" }, { t: "Bulk upload" }]} />
+          <Pairs title="Hours per year" unit=" hrs" rows={[{ l: "PDP copy", a: 40, b: 2 }]} />
+        </>
+      );
+    case "ch-haddad":
+      return (
+        <BA
+          before={<Steps bad items={["Write copy from scratch", "Guess details not supplied", "Upload one product at a time"]} />}
+          after={<Steps items={["Official seasonal copy from Haddad", "Convert to HTML", "Bulk upload via enrichment CSV"]} />}
+          beforeNote="Slow, and copy could drift from the brand"
+          afterNote="Accurate, brand-aligned copy every season"
+        />
+      );
+    case "ch-soldout":
+      return (
+        <>
+          <BA
+            before={<Steps bad items={["Browse every category", "Spot sold-out styles", "Copy SKUs", "Disable one by one"]} />}
+            after={<Steps items={["Weekly sold-out list emailed", "Config + simple SKUs included", "Bulk disable via CSV"]} />}
+          />
+          <Pairs title="Time spent each week" unit=" min" rows={[{ l: "Weekly sweep", a: 60, b: 5, ta: "~1 hr", tb: "mins" }]} />
+        </>
+      );
+    case "ch-swatch":
+      return (
+        <BA
+          before={<div className="wfSwatch"><div className="prod" style={{ background: "#2F5D50" }}>Product</div><div className="sw" style={{ background: "#4C8A62" }} /><span className="bad">Eyeballed: visibly off</span></div>}
+          after={<div className="wfSwatch"><div className="prod" style={{ background: "#2F5D50" }}>Product</div><div className="sw" style={{ background: "#2F5D50" }} /><span className="good">Picked: #2F5D50</span></div>}
+          afterNote="Colour picker reads the exact HEX code from product imagery"
+        />
+      );
+    case "ch-video":
+      return (
+        <>
+          <BA
+            before={<Steps bad items={["Upload each video", "Adjust settings by hand (30 videos)", "Paste links into ~360 SKUs"]} />}
+            after={<Steps items={["API applies settings to all videos", "Bulk link upload via CSV"]} />}
+          />
+          <Pairs title="Monthly upload time" unit=" min" rows={[{ l: "Video uploads", a: 120, b: 25, ta: "2+ hrs", tb: "20 to 30 min" }]} />
+        </>
+      );
+    case "ch-poreceipt":
+      return (
+        <>
+          <BA
+            before={<Sheet cols={["SKU", "Month", "Status"]} rows={[["C12345", "Aug", "search..."], ["C12388", "?", "search..."], ["H40211", "Sep", "search..."]]} hl={["", "warn", ""]} />}
+            after={<Sheet cols={["SKU", "Month", "Status"]} rows={[["C12345", "Aug", "Arrived"], ["C12388", "Aug", "Arrived"], ["H40211", "Sep", "Arrived"]]} hl={["ok", "ok", "ok"]} />}
+            beforeNote="Each receipted SKU searched by hand across monthly sheets"
+            afterNote="Script finds the SKU, the right month and marks it Arrived"
+          />
+          <Pairs title="Time per 40-style batch" unit=" min" rows={[{ l: "PO receipt", a: 30, b: 1, ta: "30 min", tb: "<1 min" }]} />
+        </>
+      );
+    case "ch-enabledlist":
+      return (
+        <BA
+          before={<Steps bad items={["Download list from Jira", "Tidy the list", "Email merchandising team"]} />}
+          after={<Steps items={["SQL query runs on schedule", "List emailed automatically"]} />}
+          beforeNote="Manual, every week"
+          afterNote="Zero touch"
+        />
+      );
+    case "ch-criticalpath":
+      return (
+        <BA
+          before={<Sheet cols={["Style", "In sheet?", "Found"]} rows={[["Style 01", "Yes", "Before arrival"], ["Style 02", "Missing", "After stock lands"], ["Style 03", "Yes", "Before arrival"], ["Style 04", "Missing", "After stock lands"]]} hl={["", "warn", "", "warn"]} />}
+          after={<Sheet cols={["Style", "In sheet?", "Found"]} rows={[["Style 01", "Yes", "Start of season"], ["Style 02", "Yes", "Start of season"], ["Style 03", "Yes", "Start of season"], ["Style 04", "Yes", "Start of season"]]} hl={["ok", "ok", "ok", "ok"]} />}
+          beforeNote="Gaps found late, forcing rushed mid-season setup"
+          afterNote="Full style list cross-checked with BI before enrichment"
+        />
+      );
+    case "ch-merch":
+      return (
+        <>
+          <BA
+            before={<Sheet cols={["Pos", "Product", "Revenue", "Stock"]} rows={[["1", "Product A", "Highest", "3 left"], ["2", "Product B", "High", "120"], ["3", "Product C", "Medium", "80"]]} hl={["warn", "", ""]} />}
+            after={<Sheet cols={["Pos", "Product", "Revenue", "Stock"]} rows={[["1", "Product B", "High", "120"], ["2", "Product C", "Medium", "80"], ["3", "Product A", "Highest", "3 left"]]} hl={["ok", "ok", ""]} />}
+            beforeNote="Revenue only: top slot sends shoppers to a style about to sell out"
+            afterNote="Revenue and stock together: top slots go to lines that sell and are available"
+          />
+          <div className="vzChips"><span className="vzChipLbl">Then sorted by</span>{["Revenue + stock", "Gender", "Product type", "Collection", "Similar styles grouped"].map((c) => <span key={c} className="vzChip">{c}</span>)}</div>
+        </>
+      );
+    default:
+      return null;
+  }
+}
+
+
+const VISUAL_IDS = ["ia-sbc", "ia-topselling", "ia-pills", "ia-category-assign", "ia-imagescrape", "ia-merch-march", "ia-search", "ia-promo", "ia-promo-toolkit", "ia-brandlogo", "ia-metatitle", "ia-sitehealth", "ia-price", "ia-yotpo", "ia-category-reorder", "ia-imageenhance", "ch-enrichment", "ch-namegen", "ch-copyhtml", "ch-haddad", "ch-soldout", "ch-swatch", "ch-video", "ch-poreceipt", "ch-enabledlist", "ch-criticalpath", "ch-merch"];
 
 const TAGS = ["All", "Merchandising", "SEO", "Promotions", "Automation", "Content", "Data & reporting", "Process design"];
 
@@ -1048,7 +1241,7 @@ function Portfolio() {
         <p className="lede">
           {allProjects.length} projects across two eCommerce businesses: a 10,000+ SKU
           healthcare retailer and a global apparel brand. Each one was spotted, planned, delivered
-          and measured, with the before, the after and the results. Most include a before-and-after visual,
+          and measured, with the before, the after and the results. Every project includes a before-and-after visual,
           and two include live working models you can try.
         </p>
         <div className="chips">
@@ -1153,7 +1346,7 @@ function Portfolio() {
             {VISUAL_IDS.includes(open.id) && (
               <div className="modalSection visual">
                 <h3>See the change</h3>
-                <ProjectVisual id={open.id} />
+                {open.id.startsWith("ch-") ? <ChVisual id={open.id} /> : <ProjectVisual id={open.id} />}
               </div>
             )}
 
@@ -1507,6 +1700,7 @@ const css = `
 .vzCols .vzFlow { flex-direction: column; align-items: stretch; margin: 0; }
 .vzCols .vzFlowArrow { transform: rotate(90deg); align-self: center; line-height: 1; }
 .vzPairBar.old { min-width: 120px; }
+.vzPairBar.new { min-width: 64px; }
 
 /* wireframe atoms */
 .wfBar { display: block; background: #DDE2DC; border-radius: 3px; margin: 3px 0; }
@@ -1584,6 +1778,30 @@ const css = `
   .vzPairRow { grid-template-columns: 100px 1fr; }
   .wfTiles { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* converse & hurley atoms */
+.wfSteps { display: flex; flex-direction: column; gap: 5px; }
+.wfSteps .st { display: flex; gap: 8px; align-items: center; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; background: #fff; }
+.wfSteps .st span { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; flex: none; }
+.wfSteps .st.bad span { background: #C9A09B; }
+.wfSteps .st.good span { background: var(--good); }
+.wfSheet { font-size: 11.5px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.wfSheet .sh { display: grid; grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); gap: 4px; padding: 4px 8px; border-top: 1px solid var(--line); background: #fff; }
+.wfSheet .sh.hd { border-top: none; background: var(--metric-bg); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; text-transform: uppercase; color: var(--muted); }
+.wfSheet .sh.warn { background: #FBE4E1; color: var(--bad); }
+.wfSheet .sh.ok { background: #E3F1E9; color: var(--good); }
+.wfMuted.left { text-align: left; margin: 0 0 6px; }
+.wfEmpty.small { font-size: 11.5px; }
+.wfAttrs { display: flex; flex-wrap: wrap; gap: 4px; }
+.wfAttrs span { font-size: 10.5px; border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; background: #fff; font-family: 'JetBrains Mono', monospace; }
+.wfRule { text-align: center; font-size: 10.5px; color: var(--accent); margin: 6px 0; font-weight: 600; }
+.wfRule::before { content: "↓ "; } .wfRule::after { content: " ↓"; }
+.wfName { border: 1.5px solid var(--good); border-radius: 6px; padding: 6px 8px; font-size: 12px; font-weight: 600; background: #F2F9F5; }
+.wfSwatch { display: flex; align-items: center; gap: 10px; }
+.wfSwatch .prod { width: 70px; height: 56px; border-radius: 6px; color: #fff; font-size: 10px; display: flex; align-items: flex-end; padding: 4px; }
+.wfSwatch .sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+.wfSwatch span { font-size: 11.5px; font-weight: 700; }
+.wfSwatch .bad { color: var(--bad); } .wfSwatch .good { color: var(--good); font-family: 'JetBrains Mono', monospace; }
 
 @media (max-width: 560px) {
   .page { padding: 32px 14px 48px; }
